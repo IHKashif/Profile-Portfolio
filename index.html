@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Ilhamul Huq — IT Project & Program Manager</title>
+<meta name="description" content="IT Project & Program Manager with 10+ years delivering enterprise-scale digital transformation across WFP, government, and private sector. Based in Cologne, available in the DACH region.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101826;
+    --ink-soft:#3B4656;
+    --muted:#66707E;
+    --paper:#F4F6F7;
+    --card:#FFFFFF;
+    --line:#D9DFE5;
+    --cobalt:#1E4FA3;
+    --cobalt-dark:#14356E;
+    --status:#1E8A5A;
+    --status-bg:#E4F3EB;
+    --tag-bg:#EDF1F5;
+    --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Public Sans',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+  }
+  ::selection{background:var(--cobalt);color:#fff}
+  a{color:var(--cobalt);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--card);
+    position:sticky;top:0;z-index:50;
+  }
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;gap:16px;
+  }
+  .brand{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:.08em;
+    color:var(--ink);font-weight:500;
+  }
+  .brand span{color:var(--cobalt)}
+  nav.top{display:flex;gap:22px;font-size:14px;font-weight:500}
+  nav.top a{color:var(--ink-soft)}
+  nav.top a:hover{color:var(--cobalt);text-decoration:none}
+  @media(max-width:640px){nav.top{display:none}}
+
+  /* ---------- hero: registration record ---------- */
+  .hero{padding:72px 0 56px}
+  .record{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(16,24,38,.04), 0 8px 32px rgba(16,24,38,.05);
+  }
+  .record-head{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:8px;
+    padding:12px 28px;
+    background:var(--ink);
+    color:#B7C3D4;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.06em;
+  }
+  .record-head .id{color:#fff}
+  .record-body{padding:40px 28px 34px}
+  @media(min-width:760px){.record-body{padding:48px 48px 40px}}
+
+  .status-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--status-bg);color:var(--status);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.05em;font-weight:500;
+    padding:6px 14px;border-radius:100px;margin-bottom:22px;
+  }
+  .status-pill .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--status);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){
+    .status-pill .dot{animation:none}
+    html{scroll-behavior:auto}
+    .btn:hover{transform:none}
+  }
+
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-variation-settings:'wdth' 118;
+    font-weight:750;
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.04;
+    letter-spacing:-.015em;
+    margin-bottom:16px;
+  }
+  .hero-role{
+    font-size:clamp(16px,2.4vw,19px);
+    color:var(--ink-soft);
+    max-width:640px;
+    margin-bottom:28px;
+  }
+  .hero-role strong{color:var(--ink);font-weight:600}
+
+  .hero-fields{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:0;border-top:1px solid var(--line);margin-top:8px;
+  }
+  .field{
+    padding:16px 0 4px;
+    border-right:1px solid var(--line);
+    padding-right:20px;margin-right:20px;
+  }
+  .field:last-child{border-right:none}
+  @media(max-width:640px){
+    .field{border-right:none;margin-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+    .field:last-child{border-bottom:none}
+  }
+  .field .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:2px;
+  }
+  .field .value{font-weight:600;font-size:15px}
+
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:15px;
+    padding:11px 22px;border-radius:8px;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--cobalt);color:#fff}
+  .btn-primary:hover{background:var(--cobalt-dark);box-shadow:0 6px 16px rgba(30,79,163,.28)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn-ghost:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+  /* ---------- stats strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;margin:40px 0 0;
+  }
+  .stat{background:var(--card);padding:22px 24px}
+  .stat .num{
+    font-family:'Archivo',sans-serif;
+    font-variation-settings:'wdth' 110;
+    font-weight:750;font-size:32px;line-height:1.1;
+    color:var(--cobalt);
+  }
+  .stat .cap{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .sec-head .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cobalt);white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:'Archivo',sans-serif;
+    font-variation-settings:'wdth' 115;
+    font-weight:700;font-size:clamp(24px,3.6vw,32px);
+    letter-spacing:-.01em;
+  }
+  .sec-head .rule{flex:1;height:1px;background:var(--line);transform:translateY(-6px)}
+
+  /* ---------- featured project ---------- */
+  .feature{
+    background:var(--ink);color:#DCE4EE;
+    border-radius:var(--radius);
+    padding:40px 28px;
+  }
+  @media(min-width:760px){.feature{padding:48px 48px}}
+  .feature .tagline{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:#7FA4DE;margin-bottom:14px;
+  }
+  .feature h3{
+    font-family:'Archivo',sans-serif;
+    font-variation-settings:'wdth' 115;
+    color:#fff;font-weight:750;
+    font-size:clamp(26px,4vw,38px);line-height:1.1;
+    margin-bottom:16px;
+  }
+  .feature p{max-width:680px;font-size:16px;color:#B9C5D6;margin-bottom:26px}
+  .feature-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:24px;
+  }
+  .feature-grid .num{
+    font-family:'Archivo',sans-serif;font-weight:750;font-size:26px;color:#fff;
+  }
+  .feature-grid .cap{font-size:13px;color:#8D9BB0;margin-top:2px}
+  .feature .award{
+    display:inline-block;margin-top:26px;
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    color:#F2C14E;letter-spacing:.04em;
+  }
+
+  /* ---------- side projects ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{border-color:var(--cobalt);box-shadow:0 8px 24px rgba(16,24,38,.07)}
+  .card .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .card h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;font-size:19px;font-weight:700}
+  .card p{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .card .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    background:var(--tag-bg);color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    padding:4px 10px;border-radius:5px;
+  }
+
+  /* ---------- experience ---------- */
+  .xp{border-left:2px solid var(--line);margin-left:6px}
+  .job{position:relative;padding:0 0 42px 30px}
+  .job:last-child{padding-bottom:8px}
+  .job::before{
+    content:"";position:absolute;left:-7px;top:7px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--paper);border:2.5px solid var(--cobalt);
+  }
+  .job .when{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    color:var(--muted);letter-spacing:.03em;margin-bottom:4px;
+  }
+  .job h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;font-size:19px;font-weight:700}
+  .job .org{color:var(--cobalt);font-weight:600;font-size:14.5px;margin-bottom:10px}
+  .job ul{list-style:none}
+  .job li{
+    position:relative;padding-left:18px;
+    font-size:14.5px;color:var(--ink-soft);margin-bottom:7px;max-width:720px;
+  }
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--cobalt);font-size:12px;top:2px}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .skill-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-group h3{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);
+    margin-bottom:14px;font-weight:500;
+  }
+  .skill-group .stack{display:flex;flex-wrap:wrap;gap:7px}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .edu .chip{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .edu h3{font-size:16.5px;font-weight:600;margin-bottom:2px}
+  .edu p{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:44px 28px;text-align:center;
+    margin-top:64px;
+  }
+  .contact h2{
+    font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 115;
+    font-size:clamp(24px,3.6vw,32px);font-weight:750;margin-bottom:10px;
+  }
+  .contact p{color:var(--ink-soft);max-width:520px;margin:0 auto 26px}
+  footer{
+    padding:36px 0 44px;text-align:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span>REG</span> // M. ILHAMUL HUQ</div>
+    <nav class="top" aria-label="Main">
+      <a href="#work">Featured work</a>
+      <a href="#apps">Apps</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="record">
+      <div class="record-head">
+        <span class="id">RECORD № 0001 — SELF-REGISTERED</span>
+        <span>PORTAL: PORTFOLIO / v1.0</span>
+      </div>
+      <div class="record-body">
+        <div class="status-pill"><span class="dot" aria-hidden="true"></span>AVAILABLE — DACH REGION</div>
+        <h1>Mohammed Ilhamul&nbsp;Huq</h1>
+        <p class="hero-role">
+          <strong>IT Project &amp; Program Manager</strong> with 10+ years delivering enterprise-scale
+          digital transformation, IT automation, and platform modernization — from requirements
+          engineering to global roll-outs with budgets exceeding $3M.
+        </p>
+        <div class="hero-fields">
+          <div class="field">
+            <div class="label">Location</div>
+            <div class="value">Cologne, Germany</div>
+          </div>
+          <div class="field">
+            <div class="label">Work authorization</div>
+            <div class="value">Chancenkarte — immediate</div>
+          </div>
+          <div class="field">
+            <div class="label">Languages</div>
+            <div class="value">EN C2 · DE A1/A2 · BN native</div>
+          </div>
+          <div class="field">
+            <div class="label">Focus</div>
+            <div class="value">Digital Transformation · ICT4D</div>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:ilhamul.huq@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="num">20M+</div><div class="cap">end-user registrations enabled</div></div>
+      <div class="stat" role="listitem"><div class="num">13</div><div class="cap">countries deployed</div></div>
+      <div class="stat" role="listitem"><div class="num">$31M</div><div class="cap">operational cost savings</div></div>
+      <div class="stat" role="listitem"><div class="num">10+</div><div class="cap">years across UN, gov &amp; private sector</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="kicker">Featured work</span>
+      <div class="rule"></div>
+    </div>
+    <div class="feature">
+      <div class="tagline">UN World Food Programme · Global platform</div>
+      <h3>WFP People Portal</h3>
+      <p>
+        A global beneficiary self-registration platform I direct end-to-end as Project Manager /
+        Technical Lead — from Agile/Scrum delivery with a 4-person dev team to cross-divisional
+        coordination with the WFP TEC Division, Regional Bureaus, and Country Offices. Human-centric
+        design cut processing time by 50% and lifted platform engagement by 25%. I also authored
+        the WFP Corporate Registration Advisory defining field registration standards, and secured
+        a $2M ECHO grant for the platform's scale-up.
+      </p>
+      <div class="feature-grid">
+        <div><div class="num">20M+</div><div class="cap">registrations</div></div>
+        <div><div class="num">13</div><div class="cap">country deployments</div></div>
+        <div><div class="num">$31M</div><div class="cap">cost savings</div></div>
+        <div><div class="num">$2M</div><div class="cap">ECHO grant secured</div></div>
+      </div>
+      <br>
+      <span class="award">★ WFP Innovation Accelerator Award 2026</span>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section id="apps">
+    <div class="sec-head">
+      <span class="kicker">Side projects</span>
+      <h2>Apps &amp; builds</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="chip">Flutter · Android · Active build</span>
+        <h3>QRMap</h3>
+        <p>A GPS-tagged QR code scanner and generator — every scan is pinned to a location, with
+           an offline-first SQLite architecture and BLoC state management.</p>
+        <div class="stack">
+          <span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">SQLite</span><span class="tag">Geolocation</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="chip">Flutter · Android</span>
+        <h3>QR Code Generator</h3>
+        <p>Clean, fast QR creation for links, text, and contact cards — the first release in a
+           growing portfolio of focused utility apps under com.kashifapps.</p>
+        <div class="stack">
+          <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Material 3</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="chip">Low-code · Enterprise</span>
+        <h3>Procurement Tracking System</h3>
+        <p>MS Power Apps-based project management and procurement tracker built for WFP field
+           operations — eliminated manual data entry for 55 users and cut reporting effort by 90%.</p>
+        <div class="stack">
+          <span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <span class="kicker">Track record</span>
+      <h2>Experience</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="xp">
+      <div class="job">
+        <div class="when">10/2023 — PRESENT · MUNICH, GERMANY</div>
+        <h3>Project Manager / Technical Lead — Online Registration Services</h3>
+        <div class="org">UN World Food Programme (WFP) — HQ</div>
+        <ul>
+          <li>Directed end-to-end Agile/Scrum delivery of WFP's People Portal across 13 countries — 20M+ registrations and $31M in operational cost savings.</li>
+          <li>Secured a $2M ECHO grant for platform scale-up; led cross-divisional coordination across 13 active deployments.</li>
+          <li>Authored the WFP Corporate Registration Advisory defining field registration standards across diverse settings.</li>
+          <li>Applied human-centric design to define and iterate the MVP as Scrum Master for a 4-person dev team — processing time down 50%, engagement up 25%.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">05/2020 — 10/2023 · COX'S BAZAR, BANGLADESH</div>
+        <h3>Head of Digital Transformation</h3>
+        <div class="org">UN World Food Programme (WFP) — Bangladesh Country Office</div>
+        <ul>
+          <li>Defined and executed a country-wide IT governance framework covering a 2.5M+ user base across digital registration, CRM, and workflow automation.</li>
+          <li>Rolled out MS Power Automate, SharePoint, Power Apps &amp; SugarCRM — enterprise platform adoption from under 20% to 80% within 12 months.</li>
+          <li>Represented WFP in joint steering committees with ministry-level stakeholders on national nutrition and digital agriculture programmes.</li>
+          <li>Technical program lead for multi-agency operations spanning 3 UN agencies and 15+ international partner organizations.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">11/2018 — 04/2020 · COX'S BAZAR, BANGLADESH</div>
+        <h3>IT Automation &amp; Information Management Lead</h3>
+        <div class="org">UN World Food Programme (WFP) — Cox's Bazar Area Office</div>
+        <ul>
+          <li>Designed and deployed a Power Apps-based project management &amp; procurement tracking system — manual data entry eliminated for 55 users, reporting effort down 90%.</li>
+          <li>WFP representative in joint sector coordination with OCHA — emergency preparedness, guidance documentation, and field deployments for flood, cyclone, and disaster response.</li>
+          <li>Delivered program reporting and cost analytics for a $250M+ infrastructure program across 3 UN agencies and 15+ partners.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">12/2017 — 11/2018 · DHAKA, BANGLADESH</div>
+        <h3>Infrastructure &amp; Investment Consultant</h3>
+        <div class="org">Prime Minister's Office — PPP Authority</div>
+        <ul>
+          <li>Developed business cases, investment appraisals, and risk assessments; produced RFP/RFQ documentation supporting $3B+ in competitive infrastructure procurement bids.</li>
+          <li>Coordinated multi-party alignment across government bodies including Chittagong Port Authority, RAJUK Dhaka, and BUET Engineering Research.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">01/2017 — 08/2017 · BRISBANE, AUSTRALIA</div>
+        <h3>Market Analyst &amp; Client Engagement Consultant</h3>
+        <div class="org">Illywood Private Limited</div>
+        <ul>
+          <li>Delivered market research, competitive analysis &amp; cost-benefit assessments supporting 3 strategic acquisitions.</li>
+          <li>Designed client engagement strategies contributing to a 16% retail revenue uplift.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">03/2016 — 12/2016 · BRISBANE, AUSTRALIA</div>
+        <h3>IT Project Manager &amp; Scrum Master</h3>
+        <div class="org">Expedia Group</div>
+        <ul>
+          <li>Led Agile delivery for Expedia's Intrusion Detection &amp; Prevention program across 10+ systems with a 3-person engineering team.</li>
+          <li>Established IT risk governance reporting cadence for the Cybersecurity team — vulnerabilities, escalation thresholds, and compliance status.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <span class="kicker">Capabilities</span>
+      <h2>Skills &amp; tools</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Delivery &amp; management</h3>
+        <div class="stack">
+          <span class="tag">IT Project Management</span><span class="tag">Digital Transformation</span>
+          <span class="tag">Agile / Scrum / SDLC</span><span class="tag">Requirements Engineering</span>
+          <span class="tag">Stakeholder Management</span><span class="tag">Change Management</span>
+          <span class="tag">Vendor &amp; Budget Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Governance &amp; process</h3>
+        <div class="stack">
+          <span class="tag">IT Governance &amp; ITSM</span><span class="tag">GDPR / Data Protection</span>
+          <span class="tag">Business Process Redesign</span><span class="tag">BPMN / Process Automation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Platforms &amp; tools</h3>
+        <div class="stack">
+          <span class="tag">Azure DevOps</span><span class="tag">JIRA</span><span class="tag">MS Power Platform</span>
+          <span class="tag">SharePoint</span><span class="tag">Power Automate</span><span class="tag">SugarCRM</span>
+          <span class="tag">AppSheet</span><span class="tag">Tableau</span><span class="tag">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Development</h3>
+        <div class="stack">
+          <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Flutter / Dart</span>
+          <span class="tag">Low-code platforms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head">
+      <span class="kicker">Background</span>
+      <h2>Education &amp; certifications</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu">
+        <div class="chip">PG Certificate · 2024</div>
+        <h3>Data Science</h3>
+        <p>Caltech, USA</p>
+      </div>
+      <div class="edu">
+        <div class="chip">Double degree · 2016</div>
+        <h3>BIT (Information Systems) &amp; BBus (International Business)</h3>
+        <p>Queensland University of Technology, Australia</p>
+      </div>
+      <div class="edu">
+        <div class="chip">Certifications</div>
+        <h3>Google PM Professional</h3>
+        <p>Visual Business Analytics · UX Management (IxDF)</p>
+      </div>
+      <div class="edu">
+        <div class="chip">Memberships</div>
+        <h3>IIBA · IxDF</h3>
+        <p>International Institute of Business Analysis · Interaction Design Foundation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact" id="contact">
+    <h2>Open to new registrations.</h2>
+    <p>Immediately available for IT Program Manager, Digital Transformation Lead, Business
+       Transformation Manager, or IT Consultancy roles across the DACH region.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn btn-primary" href="mailto:ilhamul.huq@gmail.com">ilhamul.huq@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 MOHAMMED ILHAMUL HUQ · BUILT FOR GITHUB PAGES · RECORD CLOSED ▪
+</footer>
+
+</body>
+</html>
