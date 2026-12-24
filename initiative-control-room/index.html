@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Initiative control room</title>
+<meta name="claude:search" content="A working prototype of a Chief of Staff operating system for a technology organisation. It shows one live view of strategic initiatives with status, risks and dependencies, a decision log where every decision has an owner and a due date, an agent panel that finds open loops and drafts follow-up messages, and a generated board brief. Flat emerald and pink blocks on white, like a PMO dashboard or program control room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#101312,#e8f2ec);--mut:light-dark(#4d5752,#9fb3a8);--em:#00a86b;--pk:light-dark(#ffd6e0,#3b1d27);--line:light-dark(#d9dfdb,#1f3a2c);--red:light-dark(#c8102e,#ff6b7d);--amb:light-dark(#9a6700,#f2b84b);--grn:light-dark(#00754a,#3ddc97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.meta{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select,textarea{font:inherit;font-size:16px;border-radius:0;color:inherit}
+button{min-height:44px;padding:0 16px;border:2px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--em);color:#04140d}
+header .wrap{display:grid;gap:18px}
+header h1{font-size:clamp(34px,5.5vw,56px);font-weight:800}
+header p{max-width:66ch;margin:0;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:2px solid #04140d}
+.kpis div{padding:14px 16px 2px 0}
+.kpis b{display:block;font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1}
+.kpis span{font-size:14px;font-weight:600}
+header .note{font-size:13px}
+</style>
+<header class="band"><div class="wrap">
+<h1>Initiative control room</h1>
+<p>A Chief of Staff operating system for a technology organisation: one live view of strategic initiatives, a decision log with automatic follow-through, and an agent that chases open loops and writes the board brief.</p>
+<div class="kpis" id="kpis"></div>
+<p class="note">Prototype. The company, people and figures are fictional sample content.</p>
+</div></header>
+
+<style>
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ini{border-top:2px solid var(--ink);padding:14px 0 18px;display:grid;gap:8px}
+.ini .top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.ini h3{font-size:20px;font-weight:800}
+.bar{display:flex;align-items:center;gap:10px}
+.bar div{flex:1;height:10px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--em)}
+.bar span{font-size:14px;font-weight:600;white-space:nowrap}
+.st{font-weight:700;font-size:14px;white-space:nowrap}
+.st::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:currentColor}
+.s-on{color:var(--grn)}.s-risk{color:var(--amb)}.s-off{color:var(--red)}
+.od{color:var(--red);font-weight:700}
+aside{background:var(--pk);padding:20px;align-self:start}
+aside h2{margin-bottom:6px}
+.loop{border-top:2px solid var(--ink);padding:12px 0;display:grid;gap:6px}
+.loop p{margin:0}
+.sev{font-size:13px;font-weight:800}
+#draftbox{margin-top:8px;display:grid;gap:8px}
+#draftbox h3{font-size:18px}
+textarea{width:100%;min-height:170px;padding:10px;line-height:1.45}
+</style>
+<main class="band"><div class="wrap grid">
+<section aria-labelledby="h-ini">
+<div class="head"><h2 id="h-ini">Strategic initiatives</h2><div class="row"><button id="undo" disabled>Undo</button><button id="reset">Reset demo</button></div></div>
+<div id="inis"></div>
+</section>
+<aside aria-labelledby="h-ag">
+<h2 id="h-ag">Agent: open loops</h2>
+<p class="meta" id="agsum"></p>
+<div id="loops"></div>
+<div id="draftbox" hidden>
+<h3 id="dtitle">Draft follow-up</h3>
+<textarea id="draft" aria-labelledby="dtitle"></textarea>
+<div class="row"><button id="copyd" class="pri">Copy message</button><span id="copied" class="meta" aria-live="polite"></span></div>
+</div>
+</aside>
+</div></main>
+
+<style>
+#dec table{width:100%;border-collapse:collapse}
+#dec th,#dec td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#dec th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+#dec td button{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}
+.done td{color:var(--mut)}
+#dform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end;margin-top:20px;padding:16px;border:2px solid var(--ink)}
+#dform .wide{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+</style>
+<section class="band" id="dec" style="padding-top:0"><div class="wrap">
+<h2>Decision log</h2>
+<p class="meta">Every decision gets an owner, a date and a visible status until it is done. Overdue items go to the agent automatically.</p>
+<table class="stack"><thead><tr><th>Decision</th><th>Owner</th><th>Due</th><th>Initiative</th><th>Status</th><th>Action</th></tr></thead><tbody id="dbody"></tbody></table>
+<form id="dform">
+<label class="wide">Decision<input id="dText" required maxlength="140" placeholder="What needs to be decided"></label>
+<label>Owner<input id="dOwner" required maxlength="40" placeholder="Full name"></label>
+<label>Due date<input id="dDue" type="date" required></label>
+<label>Initiative<select id="dInit"></select></label>
+<button class="pri" type="submit">Add decision</button>
+</form>
+</div></section>
+
+<style>
+#brief{background:var(--ink);color:var(--bg)}
+#brief .two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#brief .two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+#brief h2{margin-bottom:6px}
+#brief .meta{color:inherit;opacity:.8}
+.paper{background:var(--bg);color:var(--ink);padding:clamp(16px,3vw,32px);white-space:pre-wrap;margin:14px 0 12px;font-size:16px}
+#brief button{border-color:currentColor}
+#brief button.pri{background:var(--em);color:#04140d;border-color:var(--em)}
+#askf{display:grid;gap:10px;margin-top:14px}
+#askf input{border-color:var(--bg);background:var(--ink);color:var(--bg)}
+.presets{display:grid;gap:8px}
+.presets button{text-align:left;font-weight:400;padding:8px 12px}
+#ans{white-space:pre-wrap;margin-top:12px}
+#noai{margin-top:14px}
+</style>
+<section class="band" id="brief"><div class="wrap two">
+<div>
+<h2>Board brief</h2>
+<p class="meta">Written from the live data every time it changes. Nobody compiles it by hand.</p>
+<div class="paper" id="paper"></div>
+<div class="row"><button class="pri" id="copyb">Copy brief</button><button id="rw" hidden>Rewrite for investors with Claude</button><button id="rb" hidden>Back to rule-based version</button><span class="meta" id="rwn" aria-live="polite"></span></div>
+</div>
+<div>
+<h2>Ask the agent</h2>
+<p class="meta">Questions are answered by Claude, using a tool that reads the current initiatives, decisions and open loops.</p>
+<form id="askf" hidden>
+<div class="presets" id="presets"></div>
+<label>Your question<input id="askQ" maxlength="200" placeholder="e.g. What is blocking the AI support agent?"></label>
+<button class="pri" type="submit" id="askb">Ask</button>
+<div id="ans" aria-live="polite"></div>
+</form>
+<p id="noai" class="meta">AI answers appear when this page is opened in Claude. Everything else on the page runs without it.</p>
+</div>
+</div></section>
+
+<style>
+#how .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#how .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.steps li{border-top:2px solid var(--ink);padding:10px 0}
+.steps b{display:block}
+#how footer{margin-top:28px;padding-top:14px;border-top:2px solid var(--em);font-size:14px;color:var(--mut)}
+</style>
+<section class="band" id="how"><div class="wrap">
+<div class="cols">
+<div>
+<h2>How the agent works</h2>
+<ul class="steps">
+<li><b>Reads everything on each change</b>Initiatives and decisions are checked again whenever a status, date or decision changes.</li>
+<li><b>Finds five kinds of open loop</b>Overdue decisions, decisions due within three days, missed milestones, initiatives with no update for 14 days, and dependencies on work that is at risk or off track.</li>
+<li><b>Drafts the follow-up</b>Each loop gets a short message to its owner, ready to copy into email or chat.</li>
+</ul>
+</div>
+<div>
+<h2>Rules it enforces</h2>
+<ul class="steps">
+<li><b>No decision without an owner and a date</b>The log will not save a decision that is missing either.</li>
+<li><b>One source for the brief</b>The board brief is generated from the same data the teams update, so it is never out of date.</li>
+<li><b>AI where it adds judgement</b>Detection and drafting run on plain rules. Claude rewrites the brief for a board audience and answers open questions about the portfolio.</li>
+</ul>
+</div>
+</div>
+<footer>Prototype built by Ilhamul Huq with Claude, December 2026. Edits you make are kept in your own browser only.</footer>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t0=new Date();t0.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const off=n=>{const d=new Date(t0);d.setDate(d.getDate()+n);return iso(d)};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=s=>Math.round((parse(s)-t0)/864e5);
+const fmt=s=>parse(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const ST={on:'On track',risk:'At risk',off:'Off track'};
+const SEV=['','Low','Medium','High'];
+const KEY='cos-os-v1';
+const seed=()=>({
+ inis:[
+  {id:'cloud',name:'Cloud migration',owner:'Lena Brandt',st:'risk',pct:55,next:'Shop backend cut-over',due:off(10),upd:off(-3),risk:'Load tests fail on order sync at peak volume',dep:[]},
+  {id:'agentic',name:'Agentic engineering rollout',owner:'Minh Tran',st:'on',pct:70,next:'All squads on agent-first workflow',due:off(21),upd:off(-2),risk:'Code review backlog grows with agent output',dep:[]},
+  {id:'support',name:'AI support agent',owner:'Sofia Keller',st:'risk',pct:40,next:'Beta with 50 merchants',due:off(14),upd:off(-16),risk:'Answer accuracy below the 90% target',dep:['cloud']},
+  {id:'mcp',name:'Developer platform and MCP server',owner:'Jonas Weber',st:'on',pct:35,next:'Public preview',due:off(30),upd:off(-5),risk:'',dep:['agentic']},
+  {id:'billing',name:'ERP billing module rebuild',owner:'Anh Nguyen',st:'off',pct:25,next:'Data model sign-off',due:off(-4),upd:off(-20),risk:'Two key engineers moved to cloud work',dep:['cloud']}
+ ],
+ decs:[
+  {id:'d1',text:'Freeze new billing features until the data model is signed off',owner:'Anh Nguyen',due:off(-6),ini:'billing',done:false},
+  {id:'d2',text:'Choose the vector store for the support agent',owner:'Sofia Keller',due:off(-2),ini:'support',done:false},
+  {id:'d3',text:'Approve extra cloud budget for load testing',owner:'Group CTO',due:off(2),ini:'cloud',done:false},
+  {id:'d4',text:'Set review rules for agent-written code',owner:'Minh Tran',due:off(7),ini:'agentic',done:false},
+  {id:'d5',text:'Agree the MCP server pricing model',owner:'Jonas Weber',due:off(18),ini:'mcp',done:false},
+  {id:'d6',text:'Move order sync to an event queue',owner:'Lena Brandt',due:off(-12),ini:'cloud',done:true}
+ ]
+});
+let S,hist=[],curL=[],sample=null,aiBrief=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.inis)&&Array.isArray(v.decs))return v}catch(e){}return null};
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>30)hist.shift();$('undo').disabled=false};
+const iname=id=>(S.inis.find(i=>i.id===id)||{}).name||'None';
+const first=n=>n.split(' ')[0];
+
+function loops(){
+ const L=[];
+ S.decs.filter(d=>!d.done).forEach(d=>{const n=days(d.due);
+  if(n<0)L.push({sev:3,kind:'Overdue decision',text:`"${d.text}" is ${pl(-n,'day')} overdue.`,owner:d.owner,ref:d.text,due:d.due,late:-n,type:'dec'});
+  else if(n<=3)L.push({sev:1,kind:'Due soon',text:`"${d.text}" is due ${n===0?'today':'in '+pl(n,'day')}.`,owner:d.owner,ref:d.text,due:d.due,type:'soon'});
+ });
+ S.inis.forEach(i=>{
+  const m=days(i.due);
+  if(m<0)L.push({sev:3,kind:'Missed milestone',text:`${i.name}: "${i.next}" was due ${pl(-m,'day')} ago.`,owner:i.owner,ref:i.next,due:i.due,type:'ms'});
+  const age=-days(i.upd);
+  if(age>14)L.push({sev:2,kind:'No update',text:`${i.name} has had no status update for ${pl(age,'day')}.`,owner:i.owner,ref:i.name,age,type:'stale'});
+  i.dep.forEach(id=>{const d=S.inis.find(x=>x.id===id);if(d&&d.st!=='on')L.push({sev:2,kind:'Dependency risk',text:`${i.name} depends on ${d.name}, which is ${ST[d.st].toLowerCase()}.`,owner:i.owner,ref:d.name,dep:d.owner,type:'dep'})});
+ });
+ return L.sort((a,b)=>b.sev-a.sev);
+}
+
+function draft(l){
+ const f=first(l.owner);
+ const M={
+  dec:`Hi ${f},\n\nQuick check on the decision "${l.ref}". It was due ${fmt(l.due||off(0))} and is now ${pl(l.late||0,'day')} overdue.\n\nCan you confirm a new date, or tell me what is blocking it? If it needs the CTO, I will book 15 minutes this week.\n\nThanks`,
+  soon:`Hi ${f},\n\nA reminder that "${l.ref}" is due ${fmt(l.due||off(0))}. Is there anything you need from me or the CTO before then?\n\nThanks`,
+  ms:`Hi ${f},\n\n"${l.ref}" was planned for ${fmt(l.due||off(0))}. Could you send a revised date and the main reason for the slip? I will update the initiative view and flag it in this week's brief.\n\nThanks`,
+  stale:`Hi ${f},\n\nThe last status update for ${l.ref} is ${pl(l.age||0,'day')} old. Could you send two lines by Friday: current status, next milestone and any new risk?\n\nThanks`,
+  dep:`Hi ${f},\n\n${l.ref} is behind plan, and your initiative depends on it. Do we need to adjust your plan, or should I raise this with ${l.dep} and the CTO?\n\nThanks`
+ };
+ return M[l.type];
+}
+
+function brief(){
+ const c={on:0,risk:0,off:0};S.inis.forEach(i=>c[i.st]++);
+ const L=loops(),od=S.decs.filter(d=>!d.done&&days(d.due)<0);
+ const wk=S.decs.filter(d=>!d.done&&days(d.due)>=0&&days(d.due)<=7);
+ const bad=S.inis.filter(i=>i.st!=='on');
+ let t=`Technology portfolio update, ${t0.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}\n\n`;
+ t+=`Bottom line: ${bad.length?`${bad.length} of ${S.inis.length} initiatives need attention`:`all ${S.inis.length} initiatives are on track`}${od.length?`, and ${od.length} decision${od.length>1?'s are':' is'} overdue`:''}.\n\n`;
+ t+=`Status: ${c.on} on track, ${c.risk} at risk, ${c.off} off track.\n\n`;
+ if(bad.length)t+='Needs attention\n'+bad.map(i=>`- ${i.name} (${ST[i.st].toLowerCase()}): ${i.risk||'no risk logged'}. Next: ${i.next}, ${fmt(i.due)}${days(i.due)<0?' (missed)':''}. Owner: ${i.owner}.`).join('\n')+'\n\n';
+ if(wk.length)t+='Decisions due in the next 7 days\n'+wk.map(d=>`- ${d.text} (${d.owner}, ${fmt(d.due)})`).join('\n')+'\n\n';
+ if(od.length)t+='Overdue decisions\n'+od.map(d=>`- ${d.text} (${d.owner}, ${pl(-days(d.due),'day')} late)`).join('\n')+'\n\n';
+ const deps=L.filter(l=>l.type==='dep');
+ if(deps.length)t+='Dependencies to watch\n'+deps.map(l=>`- ${l.text}`).join('\n');
+ return t.trim();
+}
+
+function render(){
+ curL=loops();
+ const atRisk=S.inis.filter(i=>i.st!=='on').length,open=S.decs.filter(d=>!d.done).length,od=S.decs.filter(d=>!d.done&&days(d.due)<0).length;
+ $('kpis').innerHTML=[[S.inis.length,'strategic initiatives'],[atRisk,'at risk or off track'],[open,'open decisions'],[od,'decisions overdue']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ $('inis').innerHTML=S.inis.map(i=>{const age=-days(i.upd),m=days(i.due);return `<article class="ini">
+<div class="top"><h3>${esc(i.name)}</h3><span class="st s-${i.st}">${ST[i.st]}</span></div>
+<div class="meta">${esc(i.owner)} · last update ${age<=0?'today':pl(age,'day')+' ago'}${age>14?' · <span class="od">stale</span>':''}</div>
+<div class="bar"><div><i style="width:${Math.max(0,Math.min(100,i.pct))}%"></i></div><span>${i.pct}% done</span></div>
+<div><b>Next:</b> ${esc(i.next)}, <span class="${m<0?'od':''}">${fmt(i.due)}${m<0?' (missed)':''}</span></div>
+${i.risk?`<div><b>Risk:</b> ${esc(i.risk)}</div>`:''}
+${i.dep.length?`<div class="meta">Depends on: ${i.dep.map(d=>esc(iname(d))).join(', ')}</div>`:''}
+<div class="row"><select data-st="${i.id}" aria-label="Status of ${esc(i.name)}">${Object.keys(ST).map(k=>`<option value="${k}"${k===i.st?' selected':''}>${ST[k]}</option>`).join('')}</select><button data-up="${i.id}">Log update today</button></div>
+</article>`}).join('');
+ $('agsum').textContent=curL.length?`${pl(curL.length,'open loop')} found. Rules run again whenever the data changes.`:'No open loops. Everything has an owner, a date and a recent update.';
+ $('loops').innerHTML=curL.map((l,k)=>`<div class="loop"><span class="sev">${SEV[l.sev]} · ${esc(l.kind)}</span><p>${esc(l.text)}</p><div class="row"><span class="meta">Owner: ${esc(l.owner)}</span><button data-dr="${k}">Draft follow-up</button></div></div>`).join('');
+ $('dbody').innerHTML=S.decs.map(d=>{const n=days(d.due),late=!d.done&&n<0;return `<tr class="${d.done?'done':''}"><td>${esc(d.text)}</td><td>${esc(d.owner)}</td><td class="${late?'od':''}">${fmt(d.due)}${late?` (${pl(-n,'day')} late)`:''}</td><td>${esc(iname(d.ini))}</td><td>${d.done?'Done':late?'Overdue':'Open'}</td><td><button data-done="${d.id}">${d.done?'Reopen':'Mark done'}</button></td></tr>`}).join('');
+ const sel=$('dInit'),keep=sel.value;
+ sel.innerHTML=S.inis.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('');
+ if(keep)sel.value=keep;
+ if(!aiBrief)$('paper').textContent=brief();
+}
+
+const change=fn=>{push();fn();save();aiBrief=false;$('rb').hidden=true;$('rwn').textContent='';render()};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.up)change(()=>{S.inis.find(i=>i.id===b.dataset.up).upd=iso(t0)});
+ else if(b.dataset.done)change(()=>{const d=S.decs.find(x=>x.id===b.dataset.done);d.done=!d.done});
+ else if(b.dataset.dr){const l=curL[+b.dataset.dr];$('draftbox').hidden=false;$('dtitle').textContent=`Draft follow-up to ${l.owner}`;$('draft').value=draft(l);$('copied').textContent='';$('draft').focus();$('draft').scrollTop=0}
+});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-st]');if(s)change(()=>{S.inis.find(i=>i.id===s.dataset.st).st=s.value})});
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$('undo').disabled=!hist.length;save();aiBrief=false;render()};
+$('reset').onclick=()=>change(()=>{S=seed()});
+$('dform').onsubmit=e=>{e.preventDefault();const text=$('dText').value.trim(),owner=$('dOwner').value.trim(),due=$('dDue').value;
+ if(!text||!owner||!due)return;
+ change(()=>{S.decs.unshift({id:'d'+Date.now(),text,owner,due,ini:$('dInit').value,done:false})});
+ $('dText').value='';$('dOwner').value='';$('dDue').value='';};
+const copy=async(txt,el,ok)=>{try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(err){el.textContent='Copy was blocked. Select the text and copy it by hand.'}};
+$('copyd').onclick=()=>copy($('draft').value,$('copied'),'Copied.');
+$('copyb').onclick=()=>copy($('paper').textContent,$('rwn'),'Brief copied.');
+$('rb').onclick=()=>{aiBrief=false;$('rb').hidden=true;$('rwn').textContent='';$('paper').textContent=brief()};
+
+const presets=['What should the CTO worry about this week?','Who do I need to chase today, and about what?','What is blocking the AI support agent?'];
+$('presets').innerHTML=presets.map((p,k)=>`<button type="button" data-p="${k}">${esc(p)}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){$('askQ').value=presets[+b.dataset.p];$('askf').requestSubmit()}});
+
+const portfolio=()=>({today:iso(t0),initiatives:S.inis.map(i=>({name:i.name,owner:i.owner,status:ST[i.st],percentDone:i.pct,nextMilestone:i.next,milestoneDue:i.due,lastUpdate:i.upd,risk:i.risk,dependsOn:i.dep.map(iname)})),decisions:S.decs.map(d=>({decision:d.text,owner:d.owner,due:d.due,initiative:iname(d.ini),status:d.done?'Done':days(d.due)<0?'Overdue':'Open'})),openLoops:curL.map(l=>({kind:l.kind,detail:l.text,owner:l.owner}))});
+
+$('rw').onclick=async()=>{
+ if(!sample)return;const b=$('rw'),src=brief();b.disabled=true;$('rwn').textContent='';$('paper').textContent='Thinking...';
+ try{
+  const r=await sample(`Rewrite this technology portfolio update as a board-ready note for the managing directors and an investor. Under 170 words. Lead with the conclusion, then what needs a decision. Plain English, short sentences, plain text with simple hyphen bullets, no markdown symbols. Keep every fact, name and date. Add nothing that is not in the text.\n\n${src}`,{modelTier:'default',onText:({text})=>{$('paper').textContent=text}});
+  $('paper').textContent=r.text;aiBrief=true;$('rb').hidden=false;$('rwn').textContent='Rewritten by Claude from the rule-based brief.';
+ }catch(err){$('paper').textContent=src;if(err&&err.code==='not_granted')b.hidden=true;else $('rwn').textContent='Claude could not answer just now. Showing the rule-based brief.'}
+ b.disabled=false;
+};
+
+$('askf').onsubmit=async e=>{
+ e.preventDefault();if(!sample)return;const q=$('askQ').value.trim();if(!q)return;
+ const b=$('askb');b.disabled=true;$('ans').textContent='Thinking...';
+ try{
+  const r=await sample(`You are the assistant to a Chief of Staff who supports a CTO. Today is ${iso(t0)}. Call the get_portfolio tool to read the current initiatives, decision log and open loops, then answer the question in under 120 words of plain text. Name the initiatives and owners involved. If the data does not answer the question, say so. Never invent facts.\n\nQuestion: ${q}`,{modelTier:'default',tools:[{name:'get_portfolio',description:'Returns the current technology portfolio: initiatives with status, owner, milestone, risk and dependencies; the decision log; and the open loops the rules found.',inputSchema:{type:'object',properties:{}},execute:()=>portfolio()}],onText:({text})=>{$('ans').textContent=text}});
+  $('ans').textContent=r.text;
+ }catch(err){if(err&&err.code==='not_granted'){$('askf').hidden=true;$('noai').hidden=false}else $('ans').textContent=err&&err.code==='rate_limited'?'Too many questions just now. Try again in a minute.':'Claude could not answer just now.'}
+ b.disabled=false;
+};
+
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(err){sample=null}
+ if(sample){$('rw').hidden=false;$('askf').hidden=false;$('noai').hidden=true}})();
+
+const fields=['dText','dOwner','dDue','dInit','askQ'];
+const start=d=>{S=(d&&d.S)||load()||seed();render();if(d&&d.f)fields.forEach(k=>{if(d.f[k]!=null&&$(k))$(k).value=d.f[k]})};
+window.claude?.hot?.snapshot?.(()=>({S,f:Object.fromEntries(fields.map(k=>[k,$(k).value]))}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
