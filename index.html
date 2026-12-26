@@ -79,7 +79,12 @@
     font-size:12px;letter-spacing:.06em;
   }
   .record-head .id{color:#fff}
-  .record-body{padding:40px 28px 34px}
+  .record-body{padding:40px 28px 34px;position:relative}
+  .id-photo{float:right;margin:0 0 16px 24px;text-align:center}
+  .id-photo img{width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+  .id-photo span{display:block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--muted,#6b7280)}
+  @media(max-width:640px){.id-photo{float:none;margin:0 0 18px}.id-photo img{width:110px;height:110px}}
+  .note-box{border-left:3px solid var(--cobalt);background:var(--card);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:14.5px}
   @media(min-width:760px){.record-body{padding:48px 48px 40px}}
 
   .status-pill{
@@ -302,7 +307,7 @@
     <div class="brand"><span>REG</span> // M. ILHAMUL HUQ</div>
     <nav class="top" aria-label="Main">
       <a href="#work">Featured work</a>
-      <a href="#apps">Apps</a>
+      <a href="#apps">Demos</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -320,6 +325,7 @@
         <span>PORTAL: PORTFOLIO / v1.0</span>
       </div>
       <div class="record-body">
+        <div class="id-photo"><img src="https://avatars.githubusercontent.com/u/132869529?v=4" alt="Photo of Mohammed Ilhamul Huq" width="150" height="150"><span>PHOTO ON FILE</span></div>
         <div class="status-pill"><span class="dot" aria-hidden="true"></span>AVAILABLE — DACH REGION</div>
         <h1>Mohammed Ilhamul&nbsp;Huq</h1>
         <p class="hero-role">
@@ -391,10 +397,13 @@
   <!-- APPS -->
   <section id="apps">
     <div class="sec-head">
-      <span class="kicker">Side projects</span>
-      <h2>Apps &amp; builds</h2>
+      <span class="kicker">Working demos</span>
+      <h2>Systems I ran, rebuilt</h2>
       <div class="rule"></div>
     </div>
+    <p class="note-box">Each demo is a small rebuild of a system I ran at WFP, with invented data but the same rules and workflows.
+      The originals ran on WFP's internal platforms between 2018 and 2026, so that work is not public; these rebuilds were added
+      to <a href="https://github.com/IHKashif">GitHub</a> in December 2026. I specify the workflows and rules, and build with Claude as my coding partner.</p>
     <div class="cards">
       <div class="card">
         <span class="chip">Python · Data pipeline · Dec 2026</span>
@@ -456,25 +465,7 @@
         <a href="initiative-control-room/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a>
       </div>
       <div class="card">
-        <span class="chip">Flutter · Android · Active build</span>
-        <h3>QRMap</h3>
-        <p>A GPS-tagged QR code scanner and generator. Every scan is pinned to a location, with
-           an offline-first SQLite architecture and BLoC state management.</p>
-        <div class="stack">
-          <span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">SQLite</span><span class="tag">Geolocation</span>
-        </div>
-      </div>
-      <div class="card">
-        <span class="chip">Flutter · Android</span>
-        <h3>QR Code Generator</h3>
-        <p>Clean, fast QR creation for links, text, and contact cards, the first release in a
-           growing portfolio of focused utility apps under com.kashifapps.</p>
-        <div class="stack">
-          <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Material 3</span>
-        </div>
-      </div>
-      <div class="card">
-        <span class="chip">Low-code · WFP field operations</span>
+        <span class="chip">Original system · WFP field operations</span>
         <h3>Engineering Reporting &amp; Supply Chain System</h3>
         <p>A Power Platform system for a $250M+ engineering programme shared by WFP, IOM and UNHCR:
            warehouse, purchase requests and orders, stock, and project reporting. It saved 2 hours a
@@ -590,7 +581,7 @@
       <div class="skill-group">
         <h3>Development</h3>
         <div class="stack">
-          <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Flutter / Dart</span>
+          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">JavaScript</span>
           <span class="tag">Low-code platforms</span>
         </div>
       </div>
