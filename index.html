@@ -3,315 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohammed Ilhamul Huq · IT Project & Programme Manager</title>
-<meta name="description" content="IT programme and product lead with about 10 years of experience, 8 at the UN World Food Programme. Based in Cologne, available in the DACH region.">
+<title>Mohammed Ilhamul Huq · IT Programme &amp; Product Lead</title>
+<meta name="description" content="IT programme and product lead with about 10 years of experience, 8 at the UN World Food Programme. Based in Cologne, Germany.">
+<meta property="og:title" content="Mohammed Ilhamul Huq · IT Programme & Product Lead">
+<meta property="og:description" content="About 10 years of experience, 8 at the UN World Food Programme. Global Technical Lead for People Portal, a self-registration platform in 13 countries.">
+<meta property="og:image" content="https://ihkashif.github.io/Profile-Portfolio/assets/people.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#101826;
-    --ink-soft:#3B4656;
-    --muted:#66707E;
-    --paper:#F4F6F7;
-    --card:#FFFFFF;
-    --line:#D9DFE5;
-    --cobalt:#1E4FA3;
-    --cobalt-dark:#14356E;
-    --status:#1E8A5A;
-    --status-bg:#E4F3EB;
-    --tag-bg:#EDF1F5;
-    --radius:10px;
+    --ink:#0c1b33; --ink-2:#3d4a5f; --muted:#6b7689;
+    --bg:#fbfcfe; --card:#ffffff; --line:#e2e8f1; --soft:#f1f5fb;
+    --blue:#1f5fd1; --blue-dark:#123f91; --blue-soft:#e8f0fd; --navy:#0b2350;
+    --green:#14804a; --green-soft:#e3f4ea;
+    --r:16px; --shadow:0 1px 2px rgba(12,27,51,.05), 0 12px 32px -18px rgba(12,27,51,.25);
+    --serif:"Instrument Serif", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Public Sans',system-ui,sans-serif;
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.6;
-    font-size:16px;
-  }
-  ::selection{background:var(--cobalt);color:#fff}
-  a{color:var(--cobalt);text-decoration:none}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--blue);color:#fff}
+  a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(251,252,254,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+  .logo{font-weight:700;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .logo:hover{text-decoration:none}
+  .logo i{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;letter-spacing:.02em}
+  .nav nav{display:flex;gap:22px;margin-left:auto}
+  .nav nav a{color:var(--ink-2);font-size:15px;font-weight:500}
+  .nav nav a:hover{color:var(--ink);text-decoration:none}
+  .nav .cta{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:600}
+  .nav .cta:hover{background:var(--blue);text-decoration:none}
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    border-bottom:1px solid var(--line);
-    background:var(--card);
-    position:sticky;top:0;z-index:50;
-  }
-  .topbar-inner{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 0;gap:16px;
-  }
-  .brand{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px;letter-spacing:.08em;
-    color:var(--ink);font-weight:500;
-  }
-  .brand span{color:var(--cobalt)}
-  nav.top{display:flex;gap:22px;font-size:14px;font-weight:500}
-  nav.top a{color:var(--ink-soft)}
-  nav.top a:hover{color:var(--cobalt);text-decoration:none}
-  @media(max-width:640px){nav.top{display:none}}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:72px 0 56px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green);font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:999px}
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(20,128,74,.15)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,78px);line-height:1;letter-spacing:-.015em;margin:22px 0 18px}
+  h1 em{color:var(--blue);font-style:italic}
+  .lede{font-size:19px;color:var(--ink-2);max-width:600px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15.5px;border:1.5px solid var(--line);color:var(--ink);background:#fff;transition:all .15s}
+  .btn:hover{text-decoration:none;border-color:var(--ink)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+  .profile{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .profile .top{display:flex;gap:18px;align-items:center;padding:24px 24px 18px;background:linear-gradient(135deg,var(--blue-soft),#fff 70%)}
+  .profile img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px rgba(12,27,51,.15)}
+  .profile .who b{display:block;font-size:18px}
+  .profile .who span{color:var(--muted);font-size:14.5px}
+  .facts{list-style:none;padding:4px 24px 20px}
+  .facts li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+  .facts li:first-child{border-top:0}
+  .facts .k{color:var(--muted);font-size:13.5px;font-weight:500;padding-top:1px}
 
-  /* ---------- hero: registration record ---------- */
-  .hero{padding:72px 0 56px}
-  .record{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    box-shadow:0 1px 2px rgba(16,24,38,.04), 0 8px 32px rgba(16,24,38,.05);
-  }
-  .record-head{
-    display:flex;justify-content:space-between;align-items:center;
-    flex-wrap:wrap;gap:8px;
-    padding:12px 28px;
-    background:var(--ink);
-    color:#B7C3D4;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;letter-spacing:.06em;
-  }
-  .record-head .id{color:#fff}
-  .record-body{padding:40px 28px 34px;position:relative}
-  .id-photo{float:right;margin:0 0 16px 24px;text-align:center}
-  .id-photo img{width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
-  .id-photo span{display:block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--muted,#6b7280)}
-  @media(max-width:640px){.id-photo{float:none;margin:0 0 18px}.id-photo img{width:110px;height:110px}}
-  .note-box{border-left:3px solid var(--cobalt);background:var(--card);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:14.5px}
-  @media(min-width:760px){.record-body{padding:48px 48px 40px}}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+  .stat{padding:24px 24px 22px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;color:var(--navy)}
+  .stat span{display:block;margin-top:8px;font-size:14.5px;color:var(--ink-2)}
 
-  .status-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--status-bg);color:var(--status);
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;letter-spacing:.05em;font-weight:500;
-    padding:6px 14px;border-radius:100px;margin-bottom:22px;
-  }
-  .status-pill .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--status);
-    animation:pulse 2.2s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  @media(prefers-reduced-motion:reduce){
-    .status-pill .dot{animation:none}
-    html{scroll-behavior:auto}
-    .btn:hover{transform:none}
-  }
+  /* sections */
+  section{padding:96px 0 0}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,50px);line-height:1.05;letter-spacing:-.01em;margin:10px 0 14px}
+  .intro{color:var(--ink-2);max-width:720px;font-size:17.5px}
 
-  h1{
-    font-family:'Archivo',sans-serif;
-    font-variation-settings:'wdth' 118;
-    font-weight:750;
-    font-size:clamp(34px,6vw,58px);
-    line-height:1.04;
-    letter-spacing:-.015em;
-    margin-bottom:16px;
-  }
-  .hero-role{
-    font-size:clamp(16px,2.4vw,19px);
-    color:var(--ink-soft);
-    max-width:640px;
-    margin-bottom:28px;
-  }
-  .hero-role strong{color:var(--ink);font-weight:600}
+  /* case study */
+  .case{margin-top:36px;display:grid;grid-template-columns:1.15fr 1fr;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+  .case .text{padding:44px 44px 40px}
+  .case .tag{font-size:13px;font-weight:600;color:#a9c4f5;letter-spacing:.04em}
+  .case h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:10px 0 16px}
+  .case p{color:#d3def2;font-size:16.5px}
+  .case ul{list-style:none;margin:18px 0 0;display:grid;gap:10px}
+  .case li{display:flex;gap:10px;color:#e4ebf8;font-size:15.5px}
+  .case li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#6fa1f2;margin-top:10px}
+  .award{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .case .side{background:#0f2d63;padding:36px 36px 32px;display:flex;flex-direction:column;gap:18px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .metric{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+  .metric b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+  .metric span{display:block;font-size:13.5px;color:#b9c9e6;margin-top:6px}
+  .gaza{background:#fff;color:var(--ink);border-radius:14px;padding:18px}
+  .gaza .t{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+  .gaza .row{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;font-family:var(--serif);font-size:32px;line-height:1.1}
+  .gaza .row s{color:var(--muted);text-decoration-thickness:2px}
+  .gaza .row .arrow{font-family:var(--sans);font-size:18px;color:var(--muted)}
+  .gaza p{font-size:14px;color:var(--ink-2)}
+  .case .side a{color:#fff;font-weight:600;font-size:15px}
 
-  .hero-fields{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:0;border-top:1px solid var(--line);margin-top:8px;
-  }
-  .field{
-    padding:16px 0 4px;
-    border-right:1px solid var(--line);
-    padding-right:20px;margin-right:20px;
-  }
-  .field:last-child{border-right:none}
-  @media(max-width:640px){
-    .field{border-right:none;margin-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
-    .field:last-child{border-bottom:none}
-  }
-  .field .label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:2px;
-  }
-  .field .value{font-weight:600;font-size:15px}
+  /* demos */
+  .note{margin-top:22px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15px;color:var(--ink-2);max-width:880px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+  .demo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s}
+  .demo:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .demo .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--soft)}
+  .demo .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s}
+  .demo:hover .shot img{transform:scale(1.03)}
+  .demo .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .demo .chip{font-size:12.5px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+  .demo h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+  .demo p{font-size:15px;color:var(--ink-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:12.5px;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);padding:3px 9px;border-radius:999px}
+  .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:15px;font-weight:600}
+  .links a:first-child::after{content:" →"}
 
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-weight:600;font-size:15px;
-    padding:11px 22px;border-radius:8px;
-    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
-  }
-  .btn:hover{text-decoration:none;transform:translateY(-1px)}
-  .btn-primary{background:var(--cobalt);color:#fff}
-  .btn-primary:hover{background:var(--cobalt-dark);box-shadow:0 6px 16px rgba(30,79,163,.28)}
-  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
-  .btn-ghost:hover{border-color:var(--cobalt);color:var(--cobalt)}
+  /* experience */
+  .timeline{margin-top:36px;position:relative}
+  .job{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:28px 0;border-top:1px solid var(--line)}
+  .job:first-child{border-top:0;padding-top:0}
+  .job .when{font-size:14px;color:var(--muted);font-weight:500}
+  .job .when b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+  .job h3{font-size:20px;letter-spacing:-.01em;line-height:1.3}
+  .job .org{color:var(--ink-2);font-size:15px;margin:3px 0 12px}
+  .job ul{padding-left:18px;display:grid;gap:7px;color:var(--ink-2);font-size:15.5px}
+  .job ul li::marker{color:var(--blue)}
+  .early{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .early div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .early b{display:block;font-size:15.5px;line-height:1.3}
+  .early span{display:block;color:var(--muted);font-size:13.5px;margin:3px 0 8px}
+  .early p{font-size:14.5px;color:var(--ink-2)}
 
-  /* ---------- stats strip ---------- */
-  .stats{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;margin:40px 0 0;
-  }
-  .stat{background:var(--card);padding:22px 24px}
-  .stat .num{
-    font-family:'Archivo',sans-serif;
-    font-variation-settings:'wdth' 110;
-    font-weight:750;font-size:32px;line-height:1.1;
-    color:var(--cobalt);
-  }
-  .stat .cap{font-size:13.5px;color:var(--muted);margin-top:4px}
+  /* skills + education */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .box h3{font-size:16px;margin-bottom:12px}
+  .box + .box{margin-top:0}
+  .skills{display:grid;gap:20px}
+  .skills .tags span{font-size:13.5px;padding:5px 11px;background:#fff}
+  .edu{display:grid;gap:14px}
+  .edu div{padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .edu div:last-child{border-bottom:0;padding-bottom:0}
+  .edu b{display:block;font-size:16px}
+  .edu span{color:var(--muted);font-size:14.5px}
+  .certs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:15px;color:var(--ink-2)}
+  .certs li{display:flex;gap:8px}
+  .certs li::before{content:"✓";color:var(--blue);font-weight:700}
 
-  /* ---------- sections ---------- */
-  section{padding:64px 0 8px}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
-  .sec-head .kicker{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--cobalt);white-space:nowrap;
-  }
-  .sec-head h2{
-    font-family:'Archivo',sans-serif;
-    font-variation-settings:'wdth' 115;
-    font-weight:700;font-size:clamp(24px,3.6vw,32px);
-    letter-spacing:-.01em;
-  }
-  .sec-head .rule{flex:1;height:1px;background:var(--line);transform:translateY(-6px)}
+  /* contact */
+  .contact{margin:96px 0 0;background:var(--navy);color:#fff;border-radius:28px;padding:56px 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .contact::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(111,161,242,.35),transparent)}
+  .contact h2{color:#fff;margin:0 0 12px}
+  .contact p{color:#d3def2;font-size:17px;max-width:520px}
+  .contact .btns{margin:0;justify-content:flex-end;position:relative;z-index:1}
+  .contact .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .contact .btn:hover{border-color:#fff}
+  .contact .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+  footer.wrap{padding-top:36px;padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-  /* ---------- featured project ---------- */
-  .feature{
-    background:var(--ink);color:#DCE4EE;
-    border-radius:var(--radius);
-    padding:40px 28px;
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:36px;padding-top:48px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .case{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .job{grid-template-columns:1fr;gap:8px}
+    .early{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;padding:40px 28px}
+    .contact .btns{justify-content:flex-start}
   }
-  @media(min-width:760px){.feature{padding:48px 48px}}
-  .feature .tagline{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-    color:#7FA4DE;margin-bottom:14px;
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .nav nav{display:none}
+    .nav .cta{margin-left:auto}
+    .grid{grid-template-columns:1fr}
+    .case .text,.case .side{padding:28px 24px}
+    .certs{grid-template-columns:1fr}
+    section{padding-top:72px}
   }
-  .feature h3{
-    font-family:'Archivo',sans-serif;
-    font-variation-settings:'wdth' 115;
-    color:#fff;font-weight:750;
-    font-size:clamp(26px,4vw,38px);line-height:1.1;
-    margin-bottom:16px;
-  }
-  .feature p{max-width:680px;font-size:16px;color:#B9C5D6;margin-bottom:26px}
-  .feature-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:24px;
-  }
-  .feature-grid .num{
-    font-family:'Archivo',sans-serif;font-weight:750;font-size:26px;color:#fff;
-  }
-  .feature-grid .cap{font-size:13px;color:#8D9BB0;margin-top:2px}
-  .feature .award{
-    display:inline-block;margin-top:26px;
-    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
-    color:#F2C14E;letter-spacing:.04em;
-  }
-
-  /* ---------- side projects ---------- */
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .card{
-    background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:26px;
-    display:flex;flex-direction:column;gap:10px;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  .card:hover{border-color:var(--cobalt);box-shadow:0 8px 24px rgba(16,24,38,.07)}
-  .card .chip{
-    font-family:'IBM Plex Mono',monospace;font-size:11px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  }
-  .card h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;font-size:19px;font-weight:700}
-  .card p{font-size:14.5px;color:var(--ink-soft);flex:1}
-  .card .stack{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{
-    background:var(--tag-bg);color:var(--ink-soft);
-    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
-    padding:4px 10px;border-radius:5px;
-  }
-
-  /* ---------- experience ---------- */
-  .xp{border-left:2px solid var(--line);margin-left:6px}
-  .job{position:relative;padding:0 0 42px 30px}
-  .job:last-child{padding-bottom:8px}
-  .job::before{
-    content:"";position:absolute;left:-7px;top:7px;
-    width:12px;height:12px;border-radius:50%;
-    background:var(--paper);border:2.5px solid var(--cobalt);
-  }
-  .job .when{
-    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
-    color:var(--muted);letter-spacing:.03em;margin-bottom:4px;
-  }
-  .job h3{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;font-size:19px;font-weight:700}
-  .job .org{color:var(--cobalt);font-weight:600;font-size:14.5px;margin-bottom:10px}
-  .job ul{list-style:none}
-  .job li{
-    position:relative;padding-left:18px;
-    font-size:14.5px;color:var(--ink-soft);margin-bottom:7px;max-width:720px;
-  }
-  .job li::before{content:"▸";position:absolute;left:0;color:var(--cobalt);font-size:12px;top:2px}
-
-  /* ---------- skills ---------- */
-  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-  .skill-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .skill-group h3{
-    font-family:'IBM Plex Mono',monospace;font-size:12px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);
-    margin-bottom:14px;font-weight:500;
-  }
-  .skill-group .stack{display:flex;flex-wrap:wrap;gap:7px}
-
-  /* ---------- education ---------- */
-  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .edu .chip{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  .edu h3{font-size:16.5px;font-weight:600;margin-bottom:2px}
-  .edu p{font-size:14px;color:var(--ink-soft)}
-
-  /* ---------- contact / footer ---------- */
-  .contact{
-    background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:44px 28px;text-align:center;
-    margin-top:64px;
-  }
-  .contact h2{
-    font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 115;
-    font-size:clamp(24px,3.6vw,32px);font-weight:750;margin-bottom:10px;
-  }
-  .contact p{color:var(--ink-soft);max-width:520px;margin:0 auto 26px}
-  footer{
-    padding:36px 0 44px;text-align:center;
-    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
-  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand"><span>REG</span> // M. ILHAMUL HUQ</div>
-    <nav class="top" aria-label="Main">
-      <a href="#work">Featured work</a>
-      <a href="#apps">Demos</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>IH</i>Ilhamul Huq</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#demos">Demos</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
     </nav>
+    <a class="cta" href="#contact">Contact</a>
   </div>
 </header>
 
@@ -319,336 +207,271 @@
 
   <!-- HERO -->
   <div class="hero">
-    <div class="record">
-      <div class="record-head">
-        <span class="id">RECORD № 0001 — SELF-REGISTERED</span>
-        <span>PORTAL: PORTFOLIO / v1.0</span>
-      </div>
-      <div class="record-body">
-        <div class="id-photo"><img src="https://avatars.githubusercontent.com/u/132869529?v=4" alt="Photo of Mohammed Ilhamul Huq" width="150" height="150"><span>PHOTO ON FILE</span></div>
-        <div class="status-pill"><span class="dot" aria-hidden="true"></span>AVAILABLE — DACH REGION</div>
-        <h1>Mohammed Ilhamul&nbsp;Huq</h1>
-        <p class="hero-role">
-          <strong>IT Project &amp; Programme Manager</strong> with about 10 years of experience, 8 of them
-          at the UN World Food Programme: digital transformation, process automation and platform
-          roll-outs, from requirements to deployment in 13 countries.
-        </p>
-        <div class="hero-fields">
-          <div class="field">
-            <div class="label">Location</div>
-            <div class="value">Cologne, Germany</div>
-          </div>
-          <div class="field">
-            <div class="label">Work authorization</div>
-            <div class="value">Chancenkarte, available now</div>
-          </div>
-          <div class="field">
-            <div class="label">Languages</div>
-            <div class="value">EN fluent · BN native · DE basic</div>
-          </div>
-          <div class="field">
-            <div class="label">Focus</div>
-            <div class="value">Digital Transformation · ICT4D</div>
-          </div>
-        </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="mailto:ilhamul.huq@gmail.com">Get in touch</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/ilhamul-huq" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
-        </div>
+    <div>
+      <span class="pill">Available now · DACH region or remote</span>
+      <h1>Mohammed Ilhamul Huq</h1>
+      <p class="lede"><strong>IT programme and product lead</strong> with about 10 years of experience, 8 of them at the
+        UN World Food Programme. I take digital products from requirements to roll-out: most recently People Portal,
+        a self-registration platform that grew from a 2023 concept to 13 countries and about 20 million people.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:ilhamul.huq@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/ilhamul-huq" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
+    <aside class="profile" aria-label="Profile">
+      <div class="top">
+        <img src="https://avatars.githubusercontent.com/u/132869529?v=4" alt="Photo of Mohammed Ilhamul Huq" width="96" height="96">
+        <div class="who"><b>Ilhamul Huq</b><span>IT Programme &amp; Product Lead</span></div>
+      </div>
+      <ul class="facts">
+        <li><span class="k">Based in</span><span>Cologne, Germany</span></li>
+        <li><span class="k">Most recent</span><span>Global Technical Lead, Online Registration Services, WFP headquarters</span></li>
+        <li><span class="k">Focus</span><span>Digital transformation, registration platforms, process automation</span></li>
+        <li><span class="k">Languages</span><span>English (fluent), Bengali (native), German (intensive course)</span></li>
+      </ul>
+    </aside>
+  </div>
 
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><div class="num">~20M</div><div class="cap">people reached on People Portal</div></div>
-      <div class="stat" role="listitem"><div class="num">13</div><div class="cap">countries deployed</div></div>
-      <div class="stat" role="listitem"><div class="num">$31M</div><div class="cap">operational cost savings</div></div>
-      <div class="stat" role="listitem"><div class="num">~10</div><div class="cap">years across UN, government &amp; private sector</div></div>
-    </div>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>~20M</b><span>people reached on People Portal</span></div>
+    <div class="stat" role="listitem"><b>13</b><span>countries deployed</span></div>
+    <div class="stat" role="listitem"><b>$31M</b><span>operational cost savings</span></div>
+    <div class="stat" role="listitem"><b>96%</b><span>lower registration cost per household in Gaza</span></div>
   </div>
 
   <!-- FEATURED -->
   <section id="work">
-    <div class="sec-head">
-      <span class="kicker">Featured work</span>
-      <div class="rule"></div>
-    </div>
-    <div class="feature">
-      <div class="tagline">UN World Food Programme · Global platform</div>
-      <h3>WFP People Portal</h3>
-      <p>
-        WFP's self-registration platform, which I took from a 2023 concept in Ukraine to a global
-        product in 13 countries as Global Technical Lead. I led a team of 8 direct reports and three
-        vendor teams, owned the roadmap and release decisions, and co-wrote the funding proposal that
-        secured $2M from ECHO. Processing became 50% faster and engagement rose 25% across the 13
-        countries. I also wrote WFP's Registration Advisory on field registration standards.
-      </p>
-      <div class="feature-grid">
-        <div><div class="num">~20M</div><div class="cap">people reached</div></div>
-        <div><div class="num">13</div><div class="cap">country deployments</div></div>
-        <div><div class="num">$31M</div><div class="cap">cost savings</div></div>
-        <div><div class="num">$2M</div><div class="cap">ECHO funding</div></div>
+    <span class="eyebrow">Featured work</span>
+    <h2>People Portal</h2>
+    <p class="intro">WFP's self-registration platform. People register their own household online instead of
+      going through partner-led interviews, and country offices run their programmes on one shared product.</p>
+    <div class="case">
+      <div class="text">
+        <span class="tag">UN WORLD FOOD PROGRAMME · 2023 TO 2026</span>
+        <h3>From a concept in Ukraine to a global product</h3>
+        <p>As Global Technical Lead I owned the roadmap and release decisions for one platform serving 13 countries.</p>
+        <ul>
+          <li>Led 8 direct reports and three vendor teams, with final sign-off on technical and product direction.</li>
+          <li>Co-wrote the funding proposal that secured $2M from ECHO.</li>
+          <li>Processing 50% faster and engagement 25% higher across the 13 countries.</li>
+          <li>Wrote WFP's Registration Advisory on field registration standards.</li>
+        </ul>
+        <span class="award">★ WFP Innovation Accelerator Award 2026</span>
       </div>
-      <br>
-      <span class="award">★ WFP Innovation Accelerator Award 2026</span>
+      <div class="side">
+        <div class="metrics">
+          <div class="metric"><b>~20M</b><span>people reached</span></div>
+          <div class="metric"><b>13</b><span>country deployments</span></div>
+          <div class="metric"><b>$31M</b><span>cost savings</span></div>
+          <div class="metric"><b>$2M</b><span>ECHO funding</span></div>
+        </div>
+        <div class="gaza">
+          <div class="t">Gaza, Palestine</div>
+          <div class="row"><s>$11.50</s><span class="arrow">→</span><span>$0.50</span></div>
+          <p>Registration cost per household. Over 2 million people registered remotely, saving about USD 9.4M.</p>
+        </div>
+        <a href="https://ihkashif.github.io/people-portal/">See the concept rebuild →</a>
+      </div>
     </div>
   </section>
 
-  <!-- APPS -->
-  <section id="apps">
-    <div class="sec-head">
-      <span class="kicker">Working demos</span>
-      <h2>Systems I ran, rebuilt</h2>
-      <div class="rule"></div>
-    </div>
-    <p class="note-box">Each demo is a small rebuild of a system I ran at WFP, with invented data but the same rules and workflows.
-      The originals ran on WFP's internal platforms between 2018 and 2026, so that work is not public; these rebuilds were added
-      to <a href="https://github.com/IHKashif">GitHub</a> in December 2026. I specify the workflows and rules, and build with Claude as my coding partner.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="chip">Python · Data pipeline · Dec 2026</span>
-        <h3>Digital Attendance Management</h3>
-        <p>A mini version of the attendance system I owned at WFP Bangladesh. ODK-style check-ins by
-           QR code or typed ID, duplicate blocking for people and households, no-show replacement from a
-           reserve list, daily-rate payments, and dashboards for WFP and partner organisations, each
-           seeing only its own data. Data is fictional.</p>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">ODK</span><span class="tag">Chart.js</span>
+  <!-- DEMOS -->
+  <section id="demos">
+    <span class="eyebrow">Working demos</span>
+    <h2>Systems I ran, rebuilt</h2>
+    <p class="intro">Small, working versions of systems I owned, each with a Python data pipeline, tests and a live demo on invented data.</p>
+    <p class="note">The originals ran on WFP's internal platforms between 2018 and 2026, so that work is not public. These
+      rebuilds were added to <a href="https://github.com/IHKashif">GitHub</a> in December 2026. I specify the workflows and rules,
+      and build with Claude as my coding partner.</p>
+    <div class="grid">
+      <article class="demo">
+        <a class="shot" href="https://ihkashif.github.io/people-portal/"><img src="assets/people.jpg" alt="People Portal demo: a household's update screen on a phone" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">Self-registration · Concept</span>
+          <h3>People Portal</h3>
+          <p>Sign in with nationality and document, register a household on a phone in English or Arabic, recover a password, update details and chat with support. A separate admin page shows activity by country.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>Arabic RTL</span><span>Chart.js</span></div>
+          <div class="links"><a href="https://ihkashif.github.io/people-portal/">Open the demo</a><a href="https://ihkashif.github.io/people-portal/admin/">Admin page</a><a href="https://github.com/IHKashif/people-portal">Code</a></div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://ihkashif.github.io/digital-attendance-management/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a><a href="https://github.com/IHKashif/digital-attendance-management" style="color:var(--cobalt)">Code</a></div>
-      </div>
-      <div class="card">
-        <span class="chip">Python · Data pipeline · Dec 2026</span>
-        <h3>SMEP Materials Tracker</h3>
-        <p>A mini version of the construction materials system I designed for a camp engineering
-           programme. Nested JSON exports flattened to CSV, stock and approval rules, partial deliveries,
-           data-quality checks, a run-out forecast, and a guided demo for five user roles. Data is fictional.</p>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">ETL</span><span class="tag">Supply chain</span>
+      </article>
+      <article class="demo">
+        <a class="shot" href="https://ihkashif.github.io/digital-attendance-management/"><img src="assets/attendance.jpg" alt="Digital Attendance Management dashboard" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">Data pipeline · Attendance</span>
+          <h3>Digital Attendance Management</h3>
+          <p>Check-in by QR code or typed ID, duplicate blocking for people and households, no-show replacement from a reserve list, daily-rate payments, and dashboards where each partner sees only its own data.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>ODK</span><span>Chart.js</span></div>
+          <div class="links"><a href="https://ihkashif.github.io/digital-attendance-management/">Open the demo</a><a href="https://github.com/IHKashif/digital-attendance-management">Code</a></div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://ihkashif.github.io/smep-materials-tracker/app/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a><a href="https://github.com/IHKashif/smep-materials-tracker" style="color:var(--cobalt)">Code</a></div>
-      </div>
-      <div class="card">
-        <span class="chip">Python · WHO growth standards · Dec 2026</span>
-        <h3>Nutrition Tracker</h3>
-        <p>A mini version of the nutrition tracking tool I designed at WFP Bangladesh. Weight, height and
-           MUAC go in; WHO z-scores, MAM or SAM status, the entitlement and the next visit come out. Follow-ups,
-           UNICEF referrals and returns, data-quality checks, and a searchable history with growth charts
-           for every child. Data is fictional.</p>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">WHO z-scores</span><span class="tag">Chart.js</span>
+      </article>
+      <article class="demo">
+        <a class="shot" href="https://ihkashif.github.io/smep-materials-tracker/app/"><img src="assets/smep.jpg" alt="SMEP Materials Tracker dashboard" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">Data pipeline · Supply chain</span>
+          <h3>SMEP Materials Tracker</h3>
+          <p>Construction materials for a camp engineering programme: nested JSON flattened to CSV, stock and approval rules, partial deliveries, data-quality checks, a run-out forecast and a guided demo for five roles.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>ETL</span><span>Supply chain</span></div>
+          <div class="links"><a href="https://ihkashif.github.io/smep-materials-tracker/app/">Open the demo</a><a href="https://github.com/IHKashif/smep-materials-tracker">Code</a></div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://ihkashif.github.io/nutrition-tracker/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a><a href="https://github.com/IHKashif/nutrition-tracker" style="color:var(--cobalt)">Code</a></div>
-      </div>
-      <div class="card">
-        <span class="chip">Python · Case management · Dec 2026</span>
-        <h3>CFM Case Management</h3>
-        <p>A mini version of the complaints and feedback system I ran on SugarCRM at WFP Bangladesh. Helpdesks
-           scan the person's card and a complaint-label QR code that routes the case; case managers respond on
-           a phone app; overdue cases escalate to their manager; the helpdesk calls back to close the loop.
-           Data is fictional.</p>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SugarCRM-style JSON</span><span class="tag">QR routing</span>
+      </article>
+      <article class="demo">
+        <a class="shot" href="https://ihkashif.github.io/nutrition-tracker/"><img src="assets/nutrition.jpg" alt="Nutrition Tracker dashboard" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">Health data · WHO standards</span>
+          <h3>Nutrition Tracker</h3>
+          <p>Weight, height and MUAC go in; WHO z-scores, MAM or SAM status, the entitlement and the next visit come out. Follow-ups, UNICEF referrals and a searchable history for every child.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>WHO z-scores</span><span>Chart.js</span></div>
+          <div class="links"><a href="https://ihkashif.github.io/nutrition-tracker/">Open the demo</a><a href="https://github.com/IHKashif/nutrition-tracker">Code</a></div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://ihkashif.github.io/cfm-case-management/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a><a href="https://github.com/IHKashif/cfm-case-management" style="color:var(--cobalt)">Code</a></div>
-      </div>
-      <div class="card">
-        <span class="chip">Self-registration · Concept · Dec 2026</span>
-        <h3>People Portal</h3>
-        <p>A general-concept rebuild of the self-registration platform I led at WFP headquarters. People sign
-           in with their nationality and document, register their household on a phone in English or Arabic,
-           recover their password by SMS code or questions, and come back to update it or chat with support.
-           A separate admin page shows registrations, demographics, a map and sign-in activity by country.
-           Data is fictional.</p>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Arabic RTL</span><span class="tag">Chart.js</span>
+      </article>
+      <article class="demo">
+        <a class="shot" href="https://ihkashif.github.io/cfm-case-management/"><img src="assets/cfm.jpg" alt="CFM Case Management inbox" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">Case management · CRM</span>
+          <h3>CFM Case Management</h3>
+          <p>Complaints and feedback from camp helpdesks: two QR scans route each case, case managers respond on a phone app, overdue cases escalate, and the helpdesk calls back to close the loop.</p>
+          <div class="tags"><span>Python</span><span>pandas</span><span>SugarCRM-style JSON</span><span>QR routing</span></div>
+          <div class="links"><a href="https://ihkashif.github.io/cfm-case-management/">Open the demo</a><a href="https://github.com/IHKashif/cfm-case-management">Code</a></div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://ihkashif.github.io/people-portal/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a><a href="https://ihkashif.github.io/people-portal/admin/" style="color:var(--cobalt)">Admin page</a><a href="https://github.com/IHKashif/people-portal" style="color:var(--cobalt)">Code</a></div>
-      </div>
-      <div class="card">
-        <span class="chip">AI agent · Prototype · Dec 2026</span>
-        <h3>Initiative control room</h3>
-        <p>A Chief of Staff operating system for a technology organisation: a live view of strategic
-           initiatives, a decision log that requires an owner and a date, a rule-based agent that flags
-           open loops and drafts follow-ups, and a board brief written from the live data. Built with
-           Claude; sample data is fictional.</p>
-        <div class="stack">
-          <span class="tag">JavaScript</span><span class="tag">Claude</span><span class="tag">Agents</span><span class="tag">PMO</span>
+      </article>
+      <article class="demo">
+        <a class="shot" href="initiative-control-room/"><img src="assets/control-room.jpg" alt="Initiative control room prototype" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">AI agent · Prototype</span>
+          <h3>Initiative control room</h3>
+          <p>A Chief of Staff tool for a technology organisation: live initiative tracking, a decision log that needs an owner and a date, and an agent that flags open loops and drafts follow-ups.</p>
+          <div class="tags"><span>JavaScript</span><span>Claude</span><span>Agents</span><span>PMO</span></div>
+          <div class="links"><a href="initiative-control-room/">Open the demo</a></div>
         </div>
-        <a href="initiative-control-room/" style="font-weight:600;color:var(--cobalt)">Open the demo →</a>
-      </div>
-      <div class="card">
-        <span class="chip">Original system · WFP field operations</span>
-        <h3>Engineering Reporting &amp; Supply Chain System</h3>
-        <p>A Power Platform system for a $250M+ engineering programme shared by WFP, IOM and UNHCR:
-           warehouse, purchase requests and orders, stock, and project reporting. It saved 2 hours a
-           day for 55 staff. The SMEP Materials Tracker above is a small rebuild of it.</p>
-        <div class="stack">
-          <span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">SharePoint</span>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="sec-head">
-      <span class="kicker">Track record</span>
-      <h2>Experience</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="xp">
+    <span class="eyebrow">Track record</span>
+    <h2>Experience</h2>
+    <div class="timeline">
       <div class="job">
-        <div class="when">10/2023 – 08/2026 · ROME, ITALY</div>
-        <h3>Global Technical Lead, Online Registration Services</h3>
-        <div class="org">UN World Food Programme (WFP), Headquarters · Digital Assistance Services, Supply Chain Division</div>
-        <ul>
-          <li>Took People Portal from a 2023 concept in Ukraine to a global product in 13 countries, reaching about 20 million people.</li>
-          <li>Led 8 direct reports and grew delivery from one to three vendor teams, with SLAs, QA gates and a definition of done.</li>
-          <li>Owned the roadmap, backlog and go/no-go decisions on one multi-tenant platform (AWS, Form.io, Python Flask, Azure DevOps).</li>
-          <li>Co-wrote the funding proposal that secured $2M from ECHO, and ran cost recovery from country offices.</li>
-          <li>Business cases for country directors and governance boards; $31M in operational savings.</li>
-        </ul>
+        <div class="when"><b>Oct 2023 to Aug 2026</b>Rome, Italy</div>
+        <div>
+          <h3>Global Technical Lead, Online Registration Services</h3>
+          <div class="org">UN World Food Programme (WFP), Headquarters · Digital Assistance Services, Supply Chain Division</div>
+          <ul>
+            <li>Took People Portal from a 2023 concept in Ukraine to a global product in 13 countries, reaching about 20 million people.</li>
+            <li>In Gaza, over 2 million people registered remotely; registration cost per household fell from USD 11.50 to USD 0.50, saving about USD 9.4M.</li>
+            <li>Led 8 direct reports and grew delivery from one to three vendor teams, with SLAs, QA gates and a definition of done.</li>
+            <li>Owned the roadmap, backlog and go/no-go decisions on one multi-tenant platform (AWS, Form.io, Python Flask, Azure DevOps).</li>
+            <li>Co-wrote the funding proposal that secured $2M from ECHO, and ran cost recovery from country offices.</li>
+            <li>Business cases for country directors and governance boards; $31M in operational savings.</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <div class="when">05/2020 – 10/2023 · BANGLADESH</div>
-        <h3>Head of Digital Transformation</h3>
-        <div class="org">UN World Food Programme (WFP) · Technology Unit, Bangladesh Country Office</div>
-        <ul>
-          <li>Deputy head of a 38-person technology unit, with 6 direct reports and a budget above USD 650k.</li>
-          <li>Product owner for Digital Attendance Management, used for 35,000 people; adoption rose from under 20% to 80% in 12 months.</li>
-          <li>Product owner for SugarCRM case management (3,500 to 4,000 cases a month); data entry time cut from 3 minutes to 1.</li>
-          <li>Rolled out to 26 partner organisations and trained about 800 to 1,000 field users.</li>
-          <li>Process-owner integrations with WFP's ERP (WINGS) and beneficiary system (SCOPE).</li>
-        </ul>
+        <div class="when"><b>May 2020 to Oct 2023</b>Bangladesh</div>
+        <div>
+          <h3>Head of Digital Transformation</h3>
+          <div class="org">UN World Food Programme (WFP) · Technology Unit, Bangladesh Country Office</div>
+          <ul>
+            <li>Deputy head of a 38-person technology unit, with 6 direct reports and a budget above USD 650k.</li>
+            <li>Product owner for Digital Attendance Management, used for 35,000 people; adoption rose from under 20% to 80% in 12 months.</li>
+            <li>Product owner for SugarCRM case management (3,500 to 4,000 cases a month); data entry time cut from 3 minutes to 1.</li>
+            <li>Rolled out to 26 partner organisations and trained about 800 to 1,000 field users.</li>
+            <li>Process-owner integrations with WFP's ERP (WINGS) and beneficiary system (SCOPE).</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <div class="when">11/2018 – 04/2020 · COX'S BAZAR, BANGLADESH</div>
-        <h3>IT Automation Lead</h3>
-        <div class="org">UN World Food Programme (WFP) · Engineering Unit, Cox's Bazar Area Office</div>
-        <ul>
-          <li>Built a shared reporting and supply-chain system on Power Platform for a $250M+ engineering programme used by WFP, IOM and UNHCR.</li>
-          <li>Unified three agencies' processes (BPMN, DMAIC); saved 2 hours a day for 55 staff.</li>
-          <li>Represented WFP in OCHA meetings and sector information management working groups.</li>
-        </ul>
+        <div class="when"><b>Nov 2018 to Apr 2020</b>Cox's Bazar, Bangladesh</div>
+        <div>
+          <h3>IT Automation Lead</h3>
+          <div class="org">UN World Food Programme (WFP) · Engineering Unit, Cox's Bazar Area Office</div>
+          <ul>
+            <li>Built a shared reporting and supply-chain system on Power Platform for a $250M+ engineering programme used by WFP, IOM and UNHCR: warehouse, purchase requests and orders, stock and project reporting.</li>
+            <li>Unified three agencies' processes (BPMN, DMAIC); saved 2 hours a day for 55 staff.</li>
+            <li>Represented WFP in OCHA meetings and sector information management working groups.</li>
+          </ul>
+        </div>
       </div>
       <div class="job">
-        <div class="when">12/2017 – 11/2018 · BANGLADESH</div>
-        <h3>Infrastructure &amp; Investment Consultant</h3>
-        <div class="org">Public Private Partnership Authority, Bangladesh</div>
-        <ul>
-          <li>Financial models, RFP/RFQ documents and bid evaluation for port and logistics PPP projects, including the Laldia Terminal at Chattogram Port.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="when">01/2017 – 08/2017 · AUSTRALIA</div>
-        <h3>Market Analyst &amp; Acquisitions Consultant</h3>
-        <div class="org">Illywood Private Limited</div>
-        <ul>
-          <li>Retail sales and inventory analysis that delivered a 16% revenue uplift.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="when">03/2016 – 12/2016 · AUSTRALIA</div>
-        <h3>IT Project Manager &amp; Scrum Master</h3>
-        <div class="org">Expedia Group</div>
-        <ul>
-          <li>Managed a team of 3 developers delivering a Cybersecurity-unit project under Agile/Scrum; rated "Above Expectation".</li>
-        </ul>
+        <div class="when"><b>2016 to 2018</b>Early career</div>
+        <div class="early">
+          <div><b>Infrastructure &amp; Investment Consultant</b><span>PPP Authority, Bangladesh · Dec 2017 to Nov 2018</span>
+            <p>Financial models, RFP and RFQ documents and bid evaluation for port and logistics PPP projects, including the Laldia Terminal at Chattogram Port.</p></div>
+          <div><b>Market Analyst &amp; Acquisitions Consultant</b><span>Illywood, Australia · Jan 2017 to Aug 2017</span>
+            <p>Retail sales and inventory analysis that delivered a 16% revenue uplift.</p></div>
+          <div><b>IT Project Manager &amp; Scrum Master</b><span>Expedia Group, Australia · Mar 2016 to Dec 2016</span>
+            <p>Led 3 developers on a cybersecurity-unit project under Agile/Scrum; rated "Above Expectation".</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- SKILLS & EDUCATION -->
   <section id="skills">
-    <div class="sec-head">
-      <span class="kicker">Capabilities</span>
-      <h2>Skills &amp; tools</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="skill-groups">
-      <div class="skill-group">
-        <h3>Delivery &amp; management</h3>
-        <div class="stack">
-          <span class="tag">IT Project Management</span><span class="tag">Digital Transformation</span>
-          <span class="tag">Agile / Scrum / SDLC</span><span class="tag">Requirements Engineering</span>
-          <span class="tag">Stakeholder Management</span><span class="tag">Change Management</span>
-          <span class="tag">Vendor &amp; Budget Management</span>
+    <span class="eyebrow">Capabilities</span>
+    <h2>Skills, education &amp; certifications</h2>
+    <div class="two">
+      <div class="box skills">
+        <div><h3>Delivery &amp; management</h3><div class="tags">
+          <span>IT programme management</span><span>Product ownership</span><span>Digital transformation</span><span>Agile / Scrum</span>
+          <span>Requirements &amp; UAT</span><span>Multi-vendor delivery</span><span>Change management</span><span>Budgets &amp; business cases</span></div></div>
+        <div><h3>Governance &amp; process</h3><div class="tags">
+          <span>ITIL service management</span><span>Data protection</span><span>Process redesign (BPMN)</span><span>Lean Six Sigma / DMAIC</span></div></div>
+        <div><h3>Platforms &amp; tools</h3><div class="tags">
+          <span>AWS</span><span>Form.io</span><span>Python Flask</span><span>Azure DevOps</span><span>Jira</span><span>Power Platform</span><span>SharePoint</span>
+          <span>SugarCRM</span><span>ODK &amp; KoboToolbox</span><span>AppSheet</span><span>Power BI</span><span>Tableau</span></div></div>
+        <div><h3>Data &amp; development</h3><div class="tags">
+          <span>Python</span><span>pandas</span><span>JavaScript</span><span>Data-quality checks</span><span>Dashboards</span></div></div>
+      </div>
+      <div class="box">
+        <h3>Education</h3>
+        <div class="edu">
+          <div><b>Postgraduate Program, Data Science</b><span>California Institute of Technology (Caltech), USA · 2024</span></div>
+          <div><b>Dual Bachelor's Degree, IT (Information Systems) &amp; Business (International Business)</b><span>Queensland University of Technology (QUT), Australia · 2016</span></div>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3>Governance &amp; process</h3>
-        <div class="stack">
-          <span class="tag">IT Governance &amp; ITSM</span><span class="tag">GDPR / Data Protection</span>
-          <span class="tag">Business Process Redesign</span><span class="tag">BPMN / Process Automation</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Platforms &amp; tools</h3>
-        <div class="stack">
-          <span class="tag">Azure DevOps</span><span class="tag">JIRA</span><span class="tag">MS Power Platform</span>
-          <span class="tag">SharePoint</span><span class="tag">Power Automate</span><span class="tag">SugarCRM</span>
-          <span class="tag">AppSheet</span><span class="tag">Tableau</span><span class="tag">Power BI</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Development</h3>
-        <div class="stack">
-          <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">JavaScript</span>
-          <span class="tag">Low-code platforms</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="sec-head">
-      <span class="kicker">Background</span>
-      <h2>Education &amp; certifications</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="edu-grid">
-      <div class="edu">
-        <div class="chip">PG Certificate · 2024</div>
-        <h3>Data Science</h3>
-        <p>Caltech, USA</p>
-      </div>
-      <div class="edu">
-        <div class="chip">Double degree · 2016</div>
-        <h3>BIT (Information Systems) &amp; BBus (International Business)</h3>
-        <p>Queensland University of Technology, Australia</p>
-      </div>
-      <div class="edu">
-        <div class="chip">Certifications</div>
-        <h3>Google PM Professional</h3>
-        <p>Visual Business Analytics · UX Management (IxDF)</p>
-      </div>
-      <div class="edu">
-        <div class="chip">Memberships</div>
-        <h3>IIBA · IxDF</h3>
-        <p>International Institute of Business Analysis · Interaction Design Foundation</p>
+        <h3 style="margin-top:26px">Certifications</h3>
+        <ul class="certs">
+          <li>Google Project Management Professional</li>
+          <li>PMP (in progress)</li>
+          <li>ITIL 4 Foundation</li>
+          <li>Scrum Master</li>
+          <li>ICPM Certified Supervisor</li>
+          <li>Visual Business Analytics (SAS)</li>
+          <li>UX Management (IxDF)</li>
+          <li>Yale Connected Leadership</li>
+        </ul>
+        <h3 style="margin-top:26px">Memberships</h3>
+        <p style="font-size:15px;color:var(--ink-2)">International Institute of Business Analysis (IIBA) · Interaction Design Foundation (IxDF)</p>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <div class="contact" id="contact">
-    <h2>Open to new registrations.</h2>
-    <p>Immediately available for IT Program Manager, Digital Transformation Lead, Business
-       Transformation Manager, or IT Consultancy roles across the DACH region.</p>
-    <div class="hero-cta" style="justify-content:center">
-      <a class="btn btn-primary" href="mailto:ilhamul.huq@gmail.com">ilhamul.huq@gmail.com</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ilhamul-huq" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Open to IT programme, product and digital transformation roles in the DACH region or remote.</p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:ilhamul.huq@gmail.com">ilhamul.huq@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/ilhamul-huq" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/IHKashif" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 
 </main>
 
-<footer>
-  © 2026 MOHAMMED ILHAMUL HUQ · BUILT FOR GITHUB PAGES · RECORD CLOSED ▪
+<footer class="wrap">
+  <span>© 2026 Mohammed Ilhamul Huq · Cologne, Germany</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
+<script>
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>
 </body>
 </html>
