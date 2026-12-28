@@ -120,6 +120,15 @@
   .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:15px;font-weight:600}
   .links a:first-child::after{content:" →"}
 
+  /* cities */
+  .flag{display:inline-block;width:.95em;height:.64em;border-radius:4px;margin-left:.12em;background:linear-gradient(90deg,#008c45 33.3%,#f4f5f0 33.3% 66.6%,#cd212a 66.6%);box-shadow:0 0 0 1px var(--line)}
+  .city{margin-top:30px;display:grid;grid-template-columns:1.45fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .city .shot img{width:100%;height:100%;object-fit:cover}
+  .city .body{padding:34px 32px;display:flex;flex-direction:column;gap:14px}
+  .city h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05}
+  .city p{color:var(--ink-2);font-size:16px}
+  .city .next{font-size:15px}.city .next b{color:var(--ink)}
+
   /* experience */
   .timeline{margin-top:36px;position:relative}
   .job{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:28px 0;border-top:1px solid var(--line)}
@@ -168,7 +177,7 @@
     .stats{grid-template-columns:1fr 1fr}
     .stat:nth-child(3){border-left:0}
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
-    .case{grid-template-columns:1fr}
+    .case,.city{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr 1fr}
     .job{grid-template-columns:1fr;gap:8px}
     .early{grid-template-columns:1fr}
@@ -196,6 +205,7 @@
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#demos">Demos</a>
+      <a href="#rome">Rome</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
@@ -346,6 +356,23 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- CITIES -->
+  <section id="rome">
+    <span class="eyebrow">Cities I have lived in</span>
+    <h2>Rome <span class="flag" role="img" aria-label="Italian flag"></span></h2>
+    <p class="intro">My tribute to Rome, a city I called home: a flight simulator over the real city at true size, playable in the browser.</p>
+    <article class="city">
+      <a class="shot" href="https://ihkashif.github.io/sky-high-flight-simulator/"><img src="assets/rome.jpg" alt="Flying over the rooftops of Rome in the evening light" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <h3>Sky-High</h3>
+        <p>About 92,000 buildings from open map data, the monuments, crowds, trams and city traffic, six seasons, and voices in Italian, English, Arabic and Bengali. Take off from Urbe airfield or from the Tiber.</p>
+        <div class="tags"><span>JavaScript</span><span>3D in the browser</span><span>OpenStreetMap</span><span>Open data</span></div>
+        <p class="next"><b>Next cities:</b> Cologne, Brisbane, Chattogram</p>
+        <div class="links"><a href="https://ihkashif.github.io/sky-high-flight-simulator/">Play it</a><a href="https://github.com/IHKashif/sky-high-flight-simulator">About the project</a></div>
+      </div>
+    </article>
   </section>
 
   <!-- EXPERIENCE -->
