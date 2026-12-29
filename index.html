@@ -129,6 +129,22 @@
   .city p{color:var(--ink-2);font-size:16px}
   .city .next{font-size:15px}.city .next b{color:var(--ink)}
 
+  .first{padding-top:40px}
+  .pin{align-self:flex-start;background:var(--blue-soft);color:var(--blue-dark);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+  .city .shot{min-height:100%}
+  .docs{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .docs .lead{grid-column:1/-1;background:var(--card);padding:24px 26px 20px}
+  .docs h3{font-size:19px;letter-spacing:-.01em}.docs .lead p{color:var(--ink-2);font-size:15.5px}
+  .docs a{background:var(--card);padding:18px 26px;color:var(--ink);transition:background .15s}
+  .docs a:hover{background:var(--blue-soft);text-decoration:none}
+  .docs b{display:block;font-size:16px;color:var(--blue)}.docs span{font-size:14.5px;color:var(--ink-2)}
+  .also{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;margin:64px 0 10px}
+  .stats.past{margin-top:32px}
+  .grid.one{grid-template-columns:1fr;margin-top:18px}
+  .grid.one .demo{display:grid;grid-template-columns:1fr 1.6fr}
+  .grid.one .shot{border-bottom:0;border-right:1px solid var(--line)}
+  .grid.one .body{padding:26px 28px}
+
   /* experience */
   .timeline{margin-top:36px;position:relative}
   .job{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:28px 0;border-top:1px solid var(--line)}
@@ -179,6 +195,7 @@
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
     .case,.city{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr 1fr}
+    .docs{grid-template-columns:1fr 1fr}
     .job{grid-template-columns:1fr;gap:8px}
     .early{grid-template-columns:1fr}
     .two{grid-template-columns:1fr}
@@ -191,6 +208,8 @@
     .nav .cta{margin-left:auto}
     .grid{grid-template-columns:1fr}
     .case .text,.case .side{padding:28px 24px}
+    .docs,.grid.one .demo{grid-template-columns:1fr}
+    .grid.one .shot{border-right:0;border-bottom:1px solid var(--line)}
     .certs{grid-template-columns:1fr}
     section{padding-top:72px}
   }
@@ -203,9 +222,9 @@
   <div class="wrap">
     <a class="logo" href="#top"><i>IH</i>Ilhamul Huq</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
+      <a href="#current">Current work</a>
+      <a href="#work">Past work</a>
       <a href="#demos">Demos</a>
-      <a href="#rome">Rome</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
@@ -221,8 +240,8 @@
       <span class="pill">Available now · DACH region or remote</span>
       <h1>Ilhamul Huq</h1>
       <p class="lede"><strong>IT programme and product lead</strong> with about 10 years of experience, 8 of them at the
-        UN World Food Programme. I take digital products from requirements to roll-out: most recently People Portal,
-        a self-registration platform that grew from a 2023 concept to 13 countries and about 20 million people.</p>
+        UN World Food Programme. I take digital products from requirements to roll-out. At WFP that was People Portal,
+        a self-registration platform that grew from a 2023 concept to 13 countries and about 20 million people. Now I am building Sky-High, a flight simulator over real cities.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:ilhamul.huq@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/ilhamul-huq" target="_blank" rel="noopener">LinkedIn</a>
@@ -236,24 +255,67 @@
       </div>
       <ul class="facts">
         <li><span class="k">Based in</span><span>Cologne, Germany</span></li>
-        <li><span class="k">Most recent</span><span>Global Technical Lead, Online Registration Services, WFP headquarters</span></li>
+        <li><span class="k">Building now</span><span><a href="#current">Sky-High</a>, a flight simulator over the real Rome</span></li>
+        <li><span class="k">Last role</span><span>Global Technical Lead, Online Registration Services, WFP headquarters</span></li>
         <li><span class="k">Focus</span><span>Digital transformation, registration platforms, process automation</span></li>
         <li><span class="k">Languages</span><span>English (fluent), Bengali (native), German (intensive course)</span></li>
       </ul>
     </aside>
   </div>
 
-  <div class="stats" role="list">
+  <!-- CURRENT WORK -->
+  <section id="current" class="first">
+    <span class="eyebrow">Current work</span>
+    <h2>Rome <span class="flag" role="img" aria-label="Italian flag"></span></h2>
+    <p class="intro">My tribute to Rome, a city I called home: a flight simulator over the real city at true size, playable in the browser.</p>
+    <article class="city" id="rome">
+      <a class="shot" href="https://ihkashif.github.io/sky-high-flight-simulator/"><img src="assets/rome.jpg" alt="Flying over the rooftops of Rome in the evening light" width="1280" height="720"></a>
+      <div class="body">
+        <span class="pin">Pinned project</span>
+        <h3>Sky-High</h3>
+        <p>Fly a plane or a drone over about 92,000 buildings from open map data, past the monuments, crowds, trams and traffic, in six seasons and four languages.</p>
+        <p>I am product owner, business analyst and tester. I build it with Claude as my coding partner.</p>
+        <div class="tags"><span>Product ownership</span><span>User stories</span><span>Acceptance testing</span><span>JavaScript</span><span>Open data</span></div>
+        <p class="next"><b>Next cities:</b> Cologne, Brisbane, Chattogram</p>
+        <div class="links"><a href="https://ihkashif.github.io/sky-high-flight-simulator/">Play it</a><a href="https://github.com/IHKashif/sky-high-flight-simulator">About the project</a></div>
+      </div>
+    </article>
+    <div class="docs">
+      <div class="lead"><h3>How I run it as a product</h3><p>The planning is public: what the game should achieve, why, and how I know a feature is done.</p></div>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/blob/main/product/product-brief.md"><b>Product brief</b><span>Players, goals, measures and scope</span></a>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/blob/main/product/requirements.md"><b>Requirements</b><span>Prioritised, each linked to its user story</span></a>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/issues"><b>Backlog</b><span>User stories with acceptance criteria</span></a>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/blob/main/product/roadmap.md"><b>Roadmap</b><span>The next steps and why in this order</span></a>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/blob/main/product/test-report.md"><b>Test report</b><span>What passed, and what is still untested</span></a>
+      <a href="https://github.com/IHKashif/sky-high-flight-simulator/blob/main/product/decisions-and-risks.md"><b>Decisions and risks</b><span>Choices made and what could go wrong</span></a>
+    </div>
+    <h3 class="also">Also new</h3>
+    <div class="grid one">
+      <article class="demo">
+        <a class="shot" href="initiative-control-room/"><img src="assets/control-room.jpg" alt="Initiative control room prototype" loading="lazy" width="960" height="600"></a>
+        <div class="body">
+          <span class="chip">AI agent · Prototype</span>
+          <h3>Initiative control room</h3>
+          <p>A Chief of Staff tool for a technology organisation: live initiative tracking, a decision log that needs an owner and a date, and an agent that flags open loops and drafts follow-ups.</p>
+          <div class="tags"><span>JavaScript</span><span>Claude</span><span>Agents</span><span>PMO</span></div>
+          <div class="links"><a href="initiative-control-room/">Open the demo</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PAST WORK -->
+  <section id="work">
+    <span class="eyebrow">Past work</span>
+    <h2>UN World Food Programme</h2>
+    <p class="intro">Eight years, from 2018 to 2026, in Bangladesh and at headquarters in Rome.</p>
+  <div class="stats past" role="list">
     <div class="stat" role="listitem"><b>~20M</b><span>people reached on People Portal</span></div>
     <div class="stat" role="listitem"><b>13</b><span>countries deployed</span></div>
     <div class="stat" role="listitem"><b>$31M</b><span>operational cost savings</span></div>
     <div class="stat" role="listitem"><b>96%</b><span>lower registration cost per household in Gaza</span></div>
   </div>
-
-  <!-- FEATURED -->
-  <section id="work">
-    <span class="eyebrow">Featured work</span>
-    <h2>People Portal</h2>
+    <h3 class="also">People Portal</h3>
     <p class="intro">WFP's self-registration platform. People register their own household online instead of
       going through partner-led interviews, and country offices run their programmes on one shared product.</p>
     <div class="case">
@@ -288,8 +350,8 @@
 
   <!-- DEMOS -->
   <section id="demos">
-    <span class="eyebrow">Working demos</span>
-    <h2>Systems I ran, rebuilt</h2>
+    <span class="eyebrow">Past work, working demos</span>
+    <h2>WFP systems I ran, rebuilt</h2>
     <p class="intro">Small, working versions of systems I owned, each with a Python data pipeline, tests and a live demo on invented data.</p>
     <p class="note">The originals ran on WFP's internal platforms between 2018 and 2026, so that work is not public. These
       rebuilds were added to <a href="https://github.com/IHKashif">GitHub</a> in December 2026. I specify the workflows and rules,
@@ -345,34 +407,7 @@
           <div class="links"><a href="https://ihkashif.github.io/cfm-case-management/">Open the demo</a><a href="https://github.com/IHKashif/cfm-case-management">Code</a></div>
         </div>
       </article>
-      <article class="demo">
-        <a class="shot" href="initiative-control-room/"><img src="assets/control-room.jpg" alt="Initiative control room prototype" loading="lazy" width="960" height="600"></a>
-        <div class="body">
-          <span class="chip">AI agent · Prototype</span>
-          <h3>Initiative control room</h3>
-          <p>A Chief of Staff tool for a technology organisation: live initiative tracking, a decision log that needs an owner and a date, and an agent that flags open loops and drafts follow-ups.</p>
-          <div class="tags"><span>JavaScript</span><span>Claude</span><span>Agents</span><span>PMO</span></div>
-          <div class="links"><a href="initiative-control-room/">Open the demo</a></div>
-        </div>
-      </article>
     </div>
-  </section>
-
-  <!-- CITIES -->
-  <section id="rome">
-    <span class="eyebrow">Cities I have lived in</span>
-    <h2>Rome <span class="flag" role="img" aria-label="Italian flag"></span></h2>
-    <p class="intro">My tribute to Rome, a city I called home: a flight simulator over the real city at true size, playable in the browser.</p>
-    <article class="city">
-      <a class="shot" href="https://ihkashif.github.io/sky-high-flight-simulator/"><img src="assets/rome.jpg" alt="Flying over the rooftops of Rome in the evening light" loading="lazy" width="1280" height="720"></a>
-      <div class="body">
-        <h3>Sky-High</h3>
-        <p>About 92,000 buildings from open map data, the monuments, crowds, trams and city traffic, six seasons, and voices in Italian, English, Arabic and Bengali. Take off from Urbe airfield or from the Tiber.</p>
-        <div class="tags"><span>JavaScript</span><span>3D in the browser</span><span>OpenStreetMap</span><span>Open data</span></div>
-        <p class="next"><b>Next cities:</b> Cologne, Brisbane, Chattogram</p>
-        <div class="links"><a href="https://ihkashif.github.io/sky-high-flight-simulator/">Play it</a><a href="https://github.com/IHKashif/sky-high-flight-simulator">About the project</a></div>
-      </div>
-    </article>
   </section>
 
   <!-- EXPERIENCE -->
